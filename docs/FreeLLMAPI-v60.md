@@ -2,6 +2,8 @@
 
 **You don’t need to download a model.** FreeLLMAPI runs on your computer and sends your wish to an available chat provider. Vesper uses the response to build a playable game.
 
+**Want to check the game before setting up accounts?** [Replay a real before-and-after rule change](#replay-the-saved-rule-change).
+
 Already have a working FreeLLMAPI dashboard? [Jump to copying your key](#2-copy-the-key-vesper-needs).
 
 > **Just want to play?** [Download the offline game](https://github.com/ivy00johns/Vesper-Worldforge/releases/download/v60/Play.offline.html) and open it in your browser. It includes the campaign and three saved AI creations. Use the steps below for new AI games.
@@ -77,7 +79,7 @@ Click **World forge**, the blue crystal to the right of the skull. Paste this wi
 
 ![The World forge dialog with the garden wish filled in. Generate an arcade game · AI is the third button below the wish.](images/world-forge.png)
 
-Click **Generate an arcade game · AI**. **Build from mechanics** uses the built-in games instead. The AI can take up to a minute. If the first draft fails the play check, Vesper can request a second draft within that minute. Both requests may count toward provider limits. **Cancel request** stops waiting and leaves your wish in place. Your wish and previous design may go to an external provider. Keep personal information out of them.
+Click **Generate an arcade game · AI**. **Build from mechanics** uses the built-in games instead. The AI can take up to a minute. If the first draft fails the play check, Vesper can request a second draft within that minute. Both requests may count toward provider limits. **Cancel request** stops waiting and leaves your wish in place. Your wish and previous design may go to an external provider. Some [keyless providers](https://github.com/tashfeenahmed/freellmapi/blob/main/docs/en/providers/01-supported-platforms.md) log prompts and responses. Keep personal information out of them.
 
 When you see the title, controls and goal, select **Begin trial**. In our test, the writer named this game *Magnetica*. Your version may differ.
 
@@ -86,6 +88,16 @@ Try **Rewrite** during play. Ask for “a short dash after every gravity flip, k
 ## Next time
 
 Press **Control-C** in the terminal to stop Vesper. The launcher keeps the pasted key in memory for that session. Next time, open FreeLLMAPI, run `npm run freellmapi` from the game folder and paste the key again. You can skip installation.
+
+## Replay the saved rule change
+
+A connected catalog can still leave you waiting if providers are busy. On a fresh Mac installation, keyless providers generated *Magnetic Bloom* and wrote its dash, then later requests timed out or returned incomplete code. If that happens, connect a provider below or try this saved example. It uses the real generated blueprints and makes no new model requests.
+
+1. Open **Play offline.html** from the current source ZIP, or use the game link printed by the terminal. Click the sliders icon **World editor → Import a blueprint**.
+2. In the ZIP’s **examples** folder, open [Magnetic-Bloom-original-v63.json](../examples/Magnetic-Bloom-original-v63.json) as text. Copy the entire file, including the square brackets. Paste it into the import box and select **Review → Begin trial**.
+3. Move with Left and Right. Press Space to flip gravity. Watch the timer and select **Rewrite → Edit world blueprint** before time runs out.
+4. Replace the text in the editor with the full contents of [Magnetic-Bloom-dash-v63.json](../examples/Magnetic-Bloom-dash-v63.json). Select **Check and preview → Apply to current run**. **Replace this run** starts over.
+5. Hold Right briefly, then tap Space. The seed now gets a short horizontal burst as it flips. The original countdown and collection progress carry over. The files contain game rules, so the drop locations can differ each time.
 
 ## Add a provider if needed
 

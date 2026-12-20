@@ -46,6 +46,8 @@ In FreeLLMAPI, go to **Keys → Unified API key → Copy**. Paste it into the hi
 
 ### Change a game mid-run
 
+**[Replay an actual AI rewrite without a provider](docs/FreeLLMAPI-v60.md#replay-the-saved-rule-change)** using the two saved blueprints in the source ZIP.
+
 In a generated arcade game, open **Rewrite** and ask for a change such as “Give me a dash after every gravity flip. Keep my score.” Generate the replacement, read the proposal and select **Apply to current run** when available. If you prefer the old rules, keep the current run. New sculpture puzzles and conversions from built-in games start fresh.
 
 ## Development

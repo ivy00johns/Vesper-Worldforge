@@ -1,0 +1,17 @@
+[
+  {
+    "kind": "custom",
+    "name": "Magnetic Bloom",
+    "unit": "point",
+    "help": "Flip gravity with Space for a short dash; collect 3 sun drops to bloom in 40s.",
+    "count": 3,
+    "seconds": 40,
+    "speed": 1,
+    "bonus": 0,
+    "mirror": false,
+    "seed": 363785567,
+    "color": "#000033",
+    "code": "if(!s.seed){s.seed={x:0,y:0,vx:0,vy:0};s.drops=[];s.collected=0;s.label='Collect 3';}s.prevAction=s.prevAction||false;s.dash=s.dash||0;let g=s.gravity||1;if(keys.left)s.seed.vx-=0.1;if(keys.right)s.seed.vx+=0.1;if(keys.action&&!s.prevAction){g*=-1;s.gravity=g;s.seed.vx=(s.seed.vx||0.5)*2.5;s.dash=0.2;}s.prevAction=keys.action;s.seed.vy+=g*dt;s.seed.x+=s.seed.vx*dt;s.seed.y+=s.seed.vy*dt;if(s.seed.y<-4||s.seed.y>4)s.seed.vy*=-0.9;if(s.seed.x<-8||s.seed.x>8)s.seed.vx*=-0.9;if(s.dash>0){s.dash-=dt;if(s.dash<=0)s.seed.vx*=0.4;}if(t%2==0&&s.drops.length<3)s.drops.push({x:Math.random()*16-8,y:Math.random()*8-4});for(let d of s.drops){put('orb',d.x,d.y,0.5,0.5,'#ffcc00');if(Math.abs(d.x-s.seed.x)<0.5&&Math.abs(d.y-s.seed.y)<0.5){s.drops.splice(s.drops.indexOf(d),1);s.collected++;s.label='Collected '+s.collected;}}put('box',s.seed.x,s.seed.y,0.3,0.3,'#00ff00');if(s.collected>=3)s.won=true;",
+    "writer": "openrouter/free"
+  }
+]
