@@ -19,13 +19,15 @@ export async function invent(data,signal){
  try{return {...parse((await writeLocal(system,input,AbortSignal.any([signal,AbortSignal.timeout(proxy||backup?4200:90000)]))).raw),writer:'Local GPT-OSS'}}catch{signal.throwIfAborted()}
  }
  if(proxy){
- const ids=await available(signal)
+ // In the guided session let the router select from this user's enabled providers.
+ const guided=process.env.VESPER_ROUTER_SESSION==='1'
+ const ids=guided?[process.env.VESPER_MODEL||'auto:fast']:await available(signal)
  const {winner}=await route(ids,async(model,scope)=>{
  const r=await fetch('http://127.0.0.1:3001/v1/chat/completions',{method:'POST',signal:scope,redirect:'error',headers:{Authorization:'Bearer '+process.env.FREELLMAPI_KEY,'Content-Type':'application/json'},body:JSON.stringify({model,temperature:.32,max_tokens:2950,response_format:{type:'json_object'},messages:[{role:'system',content:system},{role:'user',content:input}]})})
  if(!r.ok)throw Object.assign(Error('Writer declined'),{status:r.status,delay:1000*Number(r.headers.get('retry-after'))})
  const answer=await r.json()
  return {...parse(answer.choices[0].message.content),writer:answer.model||model}
- },signal,14500)
+ },signal,guided?60000:14500)
  if(winner)return winner
  }
  if(backup&&!only)return {...parse(await codex(system+'\n'+input,signal)),writer:'Codex'}

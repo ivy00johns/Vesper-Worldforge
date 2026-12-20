@@ -1,74 +1,71 @@
-# Vesper • The Unwritten Vault
+# Vesper Worldforge
 
-Vesper is a floating skull who builds playable trials in a five-chamber Three.js dungeon. Ask for a game, play it, then negotiate the rules.
+![JavaScript](https://img.shields.io/badge/JavaScript-ES_modules-efd365?logo=javascript&logoColor=white)
+![Three.js](https://img.shields.io/badge/Three.js-r180-56d6cc?logo=threedotjs)
+![Node.js](https://img.shields.io/badge/Node.js-22%2B-43853d?logo=nodedotjs&logoColor=white)
+![QuickJS](https://img.shields.io/badge/QuickJS-game_runtime-6656ad)
+![Blender](https://img.shields.io/badge/Blender-3D_assets-e87d30?logo=blender&logoColor=white)
+[![FreeLLMAPI](https://img.shields.io/badge/FreeLLMAPI-live_writer-167484)](docs/FreeLLMAPI-v60.md)
 
-**[Download the game ZIP](https://github.com/ivy00johns/Vesper-Worldforge/archive/refs/heads/main.zip)** · **[Set up FreeLLMAPI step by step](docs/FreeLLMAPI-v60.md)** · **[Get help](https://github.com/ivy00johns/Vesper-Worldforge/issues)**
+Ask a floating skull to build a game. Play it, pause halfway through, and negotiate a new rule. Your gold and relics follow you through five dungeon chambers.
 
-## Start offline
+**[Play offline · download one HTML file](https://github.com/ivy00johns/Vesper-Worldforge/releases/download/v60/Play.offline.html)** · **[Connect FreeLLMAPI](docs/FreeLLMAPI-v60.md)** · **[Download the source ZIP](https://github.com/ivy00johns/Vesper-Worldforge/archive/refs/heads/main.zip)**
 
-Unzip the folder. Double-click **Play offline.html** in a modern browser with WebGL 2. No install, account or key required. If the file opens in a preview, open it in a desktop browser instead.
+![Vesper floats between the treasure chest and the glowing World forge crystal in the Sunken Court.](docs/images/sunken-court.png)
 
-Tap **Face the trial** to dig for a diamond. Use the distance clues after each dig. Win, visit the transformed guardian, then cross the gate. Drag to look around, walk with WASD or tap a floating label from across the court. Press Escape to pause or restart.
+## Start playing
 
-## Try a wish
+| I want to… | What I need | Where to start |
+| --- | --- | --- |
+| Play the campaign or try a saved AI game | A browser with WebGL 2 | Open the downloaded HTML file and select **Face the trial**. |
+| Combine existing games | The same offline file | Type a wish into the box below Vesper. |
+| Have Vesper write new game code | Node.js 22+, FreeLLMAPI and a working chat provider | [Follow the illustrated setup guide](docs/FreeLLMAPI-v60.md). No model download required. |
 
-Paste this into the wish box and press Enter.
+### Try a wish offline
 
-> Snake 3 fruit in 40 seconds then falling blocks 2 lines in 60 seconds
+> Snake with 3 fruit in 40 seconds then falling blocks with 2 lines in 60 seconds
 
-On the first board, steer with arrows. On the second, rotate with Up and drop with Space. Watch the landing marks. **Rewrite** lets you change speed, remaining time, bonus time and left/right movement without starting over. The directional buttons and Action also work by touch.
+Use the arrows to steer the serpent. On the second board, press **Up** to rotate and **Space** to drop. Select **Rewrite** to change speed, time or controls while keeping the board. **Esc** pauses.
 
-Try **Browse games → Lodestone Bloom** for a game written by the live model. Hold Right and flip gravity with Space to catch the three drops. If you overshoot one, turn around. The other saved inventions are a submarine rescue and a garden puzzle. In the garden, watch the bee.
+Offline wishes combine up to five trials from six game types. Try digging, flying through rings, escaping a maze, jumping between platforms, feeding a serpent or clearing rows. For a game previously written by AI, click the dice beside the wish box and choose **Lodestone Bloom**. Press **Space** to flip gravity.
 
-The five courts introduce excavation, a ring race, a maze chase, a double-jump course and a growing serpent. You can substitute a different trial. A chain awards its prize after the last game. New seals pay five gold and add two seconds each to future clocks. Repeats pay one gold. During play, open the purse to trade two gold for ten seconds. Progress stays in this browser. Offline files and the local server can have separate saves.
+Win a trial to open the gate. Each new seal earns five gold and adds two seconds to future trials. Spend two gold in the treasury for ten more seconds. Progress stays in your browser and can differ between the file and the server.
 
-## How much can Vesper invent?
+## Set up live games with FreeLLMAPI
 
-Offline wishes use **six procedural game families**, including falling blocks. Change the goal, time, color, speed, mirror or bonus and connect up to five with “then”. Check the preview. The parser may ignore a detail it doesn't understand. It cannot invent new code. The games have original worlds and characters.
+Already have FreeLLMAPI running on port 3001? Download and extract the **source ZIP** above. Open a terminal in the folder containing `package.json`. Install [Node.js 22 or newer](https://nodejs.org/) if needed.
 
-The **World editor** lets you change the chamber seed, lighting tint and guardian. Use **Edit trial JSON** to export a list of games. To play a shared list, use **Import a blueprint**, paste the JSON and review it. Only load files from people you trust.
+```sh
+npm ci --omit=dev
+npm run freellmapi
+```
 
-## Setup for live writing
+In FreeLLMAPI, go to **Keys → Unified API key → Copy**. Paste it into the hidden prompt and press Enter. Open [Vesper on port 4219](http://127.0.0.1:4219/), click **World forge**, describe a game and choose **Generate an arcade game · AI**. Keep the terminal open while playing.
 
-**New to model providers?** Follow the [FreeLLMAPI guide](docs/FreeLLMAPI-v60.md) for downloads, a first provider, setup answers, a connection test and a first game. You can skip Ollama and Codex. The offline HTML always runs offline.
+**[First time? See the screenshots, account instructions and troubleshooting steps.](docs/FreeLLMAPI-v60.md)**
 
-### Start the server
+### Change a game mid-run
 
-1. Install [Node.js](https://nodejs.org/) 22 or newer. Open Terminal in this unzipped folder. Run the following commands one at a time.
+In a generated arcade game, open **Rewrite** and ask for a change such as “Give me a dash after every gravity flip. Keep my score.” Generate the replacement, read the proposal and select **Apply to current run** when available. If you prefer the old rules, keep the current run. New sculpture puzzles and conversions from built-in games start fresh.
 
-       npm ci --omit=dev
-       npm run setup
-       npm run doctor
-       npm start
+## Development
 
-2. Pick one writer during setup. Skip the others with Enter. The first install requires internet. If a settings file already exists, setup leaves it alone. Restart the server after changing settings.
-   - **Local** uses [Ollama](https://ollama.com/download) and gpt-oss:20b. Start Ollama before setup. The download is roughly 14 GB. Vesper skips this model below 24 GiB of memory. On a 16 GB Mac, use another option.
-   - **FreeLLMAPI** needs a running [local router](https://github.com/tashfeenahmed/freellmapi#quick-start) on port 3001. Connect a provider in its dashboard, create a client key and paste that key into setup. Follow [the router walkthrough](docs/FreeLLMAPI-v60.md).
-   - **Codex** uses an installed Codex CLI signed in with your own account. Run `codex login` first and opt in during setup. For a single session on macOS you can also use `VESPER_CODEX=1 npm start` instead of `npm start`.
-3. Open [the local game](http://127.0.0.1:4219/). On subsequent Mac launches, **Play.command** also starts the server. Keep Terminal open. Control-C stops a terminal launch.
-4. Check writer status in **World editor**. Tap **World forge** and describe the controls and objective. Choose **Generate an arcade game · AI** or **Sculpt a 3D puzzle · AI**. The normal wish box previews procedural matches first. Choose **Use the full wish with AI** to carry extra details into the forge.
+The client renders Three.js scenes. A Node.js server sends wishes to the writer. QuickJS runs generated rules in a bounded environment. Blender was used to make the gate. Players need no 3D tools.
 
-External writers may receive your wish and prior game code and use your account allowance. Settings live in ~/.vesper/settings-v54.env outside the game. Keep them private. Never put secrets in wishes.
+| Command | Purpose |
+| --- | --- |
+| `npm ci` | Install runtime and development packages. |
+| `npm test` | Check game rules, routing, imports and repository layout. |
+| `npm run build` | Produce `dist/Play offline.html` for offline distribution. |
+| `npm start` | Start the server using existing developer settings. |
 
-## Change a game while playing
-
-In a generated arcade game, choose **Rewrite**, describe the new rule and generate a replacement. For example, ask for a limited dash that recharges on landing. Review the design, then **Apply to current run** to keep state and clock, or replace the run for a fresh start. You can also edit a single arcade blueprint by hand. Changes to a procedural game that need entirely new code and changes to a sculpture start another run.
-
-Generated code runs in a bounded QuickJS environment. A trial run checks drawing commands and a puzzle must replay its solution. Live edits are probed on a copy before applying. Checks cannot guarantee a fair game, state compatibility, a visible solution or that every generated rule respects the clock. Generation can take tens of seconds. Use a saved invention if a writer fails.
-
-## Tests and development
-
-- Run `npm test` for the local tests. The full game server entry is src/server/server.js. The main scene is src/client/vault.js. The writer contracts are in src/server/writers/oracle.js.
-- To build the standalone game, run `npm ci` including developer tools, then `npm run build`. Open `dist/Play offline.html`. The bundled gate needs no Blender install.
-- [Original lab](http://127.0.0.1:4219/?platformer=1) includes earlier voice and platformer work. The new courts use text and sound effects. The docs/legacy folder, benchmarks/results-v54.csv and npm run benchmark describe the earlier platformer. They do not measure Worldforge.
-
+See [architecture, environment variables and local endpoints](docs/Development-v60.md). The local server is intended for one computer. Share the offline file for a standalone demo.
 
 ## Known issues
 
-- A reachable model catalog does not guarantee a valid game. Provider quotas, network timeouts and invalid code can interrupt a wish. A live Codex test took about 47 seconds.
-- Generated mechanics may be impossible or conflict with a relic. Editing a game can change the meaning of saved state. Export the original blueprint before experimenting.
-- If the page is blank, open it in a WebGL 2 browser outside the ZIP preview. Try the server version if local files are restricted. The game needs graphics acceleration.
-- The local server is for your own machine. Keep credentials out of blueprints, screenshots, issue reports and commits.
+- The offline file cannot contact a writer. Open the server link to see AI buttons.
+- A router can list models even when a provider is over quota. A generated game may fail validation or be impossible to finish. Save your favorite design through **Edit blueprint → Export JSON** before experimenting.
+- External providers can receive wishes and prior game code. Keep private information out of wishes and issue reports.
 
 ## Repository guide
 

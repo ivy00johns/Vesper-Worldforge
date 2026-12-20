@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Added
+
+- Start a FreeLLMAPI session with `npm run freellmapi`. The launcher checks the unified key, lets the router select a provider and keeps the pasted key in memory.
+- Added an illustrated setup guide and separate README paths for offline and live play.
+
 ### Changed
 
 - Grouped the game, runtime, local server and original lab under src. Setup, tests and benchmarks now have separate directories.

@@ -1,105 +1,114 @@
-# Set up FreeLLMAPI for Vesper
+# Build your first game with FreeLLMAPI
 
-Use this guide to ask Vesper for a game with new code. If you only want to play, open **Play offline.html** from the extracted [game ZIP](https://github.com/ivy00johns/Vesper-Worldforge/archive/refs/heads/main.zip). No account is required for that path.
+**You don’t need to download a model.** FreeLLMAPI runs on your computer and sends your wish to an available chat provider. Vesper uses the response to build a playable game.
 
-## What you need
+Already have a working FreeLLMAPI dashboard? [Jump to copying your key](#2-copy-the-key-vesper-needs).
 
-Use one computer for the game and FreeLLMAPI. Install [Node.js 22 or newer](https://nodejs.org/) with npm. Install one copy of FreeLLMAPI, then connect one working provider. Ollama, a Codex subscription, Blender and Git are optional. Providers set their own eligibility, quotas and prices. You can stop before adding billing information.
+> **Just want to play?** [Download the offline game](https://github.com/ivy00johns/Vesper-Worldforge/releases/download/v60/Play.offline.html) and open it in your browser. It includes the campaign and three saved AI creations. Use the steps below for new AI games.
 
-| Item | Where it belongs |
-|---|---|
-| Dashboard password, if requested | Local FreeLLMAPI dashboard |
-| Provider API key from Groq or Google | Provider entry inside FreeLLMAPI |
-| FreeLLMAPI unified key or client key | Vesper setup prompt |
-| A wish | The World forge in the game |
+## 1. Open FreeLLMAPI
 
-Vesper sends the wish and possibly previous game code to the router. The router can forward them to external providers. Avoid personal data. The local game server also supports optional Codex fallback. Leave it off to test FreeLLMAPI alone.
+Choose your computer below. Install **one** version and leave it running.
 
-## 1. Start the router
+| Computer | Installation |
+| --- | --- |
+| Mac | Open [FreeLLMAPI releases](https://github.com/tashfeenahmed/freellmapi/releases/latest). Under **Assets**, download the DMG ending in **macos-arm64.dmg** for Apple silicon or **macos-x64.dmg** for Intel. Check **Apple menu → About This Mac** if unsure. Open the DMG, install the app and launch it. Use the menu bar icon to open the dashboard. |
+| Windows | Install [FreeLLMAPI from the Microsoft Store](https://apps.microsoft.com/detail/9PBN6G8K2B7F). Start the app and open the dashboard from its tray icon. |
+| Linux | Use the [official installation instructions](https://github.com/tashfeenahmed/freellmapi#quick-start). Keep the default port **3001**. |
 
-Choose **one** installation method. Keep it running while you play.
+Open the dashboard from the app or visit [localhost:3001](http://localhost:3001/). If you see **Create your account**, create the login for this dashboard. The desktop app may take you straight in.
 
-- **Mac** — Open [FreeLLMAPI releases](https://github.com/tashfeenahmed/freellmapi/releases/latest). Choose the macOS DMG for your processor. In About This Mac, an Apple M-series chip uses arm64 and Intel uses x64. Open the DMG, install the app and launch it. Look in the menu bar for the dashboard and unified key.
-- **Windows** — Use the Microsoft Store link in the [official desktop instructions](https://github.com/tashfeenahmed/freellmapi#desktop-app). Start the app and open its tray menu.
-- **Linux or Docker users** — Follow the [official installation guide](https://github.com/tashfeenahmed/freellmapi#quick-start). Keep the default local port 3001. For Docker, start Docker first. On first visit create the dashboard account. If the page requests a one-time setup code, run `docker compose logs freellmapi` from the router installation folder and read the startup message privately.
+Look under **Models**. If you see **No-key providers are on**, try them first. You may be able to play without signing up with a provider. Availability and quotas vary. If you need to connect a provider, [follow the Groq example below](#add-a-provider-if-needed).
 
-Open [the router dashboard](http://localhost:3001/) or use the desktop menu. If the page refuses the connection, fix that before continuing. The desktop app may sign you in automatically. Keep the router bound to your own computer.
+## 2. Copy the key Vesper needs
 
-## 2. Connect a provider
+1. Click **Keys** in the top navigation.
+2. Select **Unified API key** in the row below the page title.
+3. Click **Copy** next to the masked key. Keep the dashboard open.
 
-1. In FreeLLMAPI open **Keys**. Choose a provider you can use. For example, sign in to [Groq Console](https://console.groq.com/keys), create an API key for this computer and copy it. Another option is [Google AI Studio](https://aistudio.google.com/apikey).
-2. Back on **Keys**, add the key to its matching provider, save and enable it. If your dashboard offers a connection test, run it. Check that at least one chat model is available to your account.
-3. Copy the **unified API key** from the Keys header or desktop menu. If your version offers separate client keys, you can create one for Vesper and revoke it later. Vesper's setup accepts keys beginning with `freellmapi-` or `sk-cp-`. Never change a key prefix by hand.
-4. Leave FreeLLMAPI open. You can add a second provider later and change the fallback order in the dashboard. Multiple attempts may consume more quota.
+![FreeLLMAPI Keys page showing the Unified API key tab near the upper right and the Add key button to its left.](images/freellmapi-keys.png)
 
-## 3. Connect the game
+*The [FreeLLMAPI project screenshot](https://github.com/tashfeenahmed/freellmapi/blob/main/repo-assets/keys.png) shows the Providers tab selected. Select **Unified API key** to copy your key. Your provider list may differ. [Image license](../licenses/LICENSE-freellmapi-screenshot.txt).*
 
-Extract the game ZIP. Open the folder containing **package.json** and **Play.command**. On Windows, right-click a blank area in that folder and choose **Open in Terminal**. On macOS, open Terminal, type `cd` followed by a space, drag the folder into Terminal and press Return. On Linux use your file manager's terminal action.
+Even when a provider works without an account, Vesper still needs the **unified key** to talk to your router. Keep this key private. A provider key goes in FreeLLMAPI. Your dashboard password is only for signing in.
 
-Run one line at a time.
+## 3. Install the game files
+
+1. Install [Node.js 22 or newer](https://nodejs.org/). The installer includes npm, which installs the game libraries. Reopen your terminal after installation.
+2. [Download the Vesper source ZIP](https://github.com/ivy00johns/Vesper-Worldforge/archive/refs/heads/main.zip). Extract it and open **Vesper-Worldforge-main**. You should see **package.json**, **README.md** and **Play.command** together.
+3. Open a terminal **in that folder**.
+
+   - **Mac** — Open Terminal. Type `cd` followed by a space, drag the extracted folder into Terminal, then press Return.
+   - **Windows** — Right-click an empty area inside the extracted folder and choose **Open in Terminal**.
+   - **Linux** — Right-click inside the folder and choose **Open in Terminal**.
+
+4. Run this once per fresh copy of the game.
 
 ```sh
-node --version
 npm ci --omit=dev
-npm run setup
 ```
 
-Check that the first line reports v22 or higher. An initial download of the game libraries is normal.
+When the command finishes, your terminal prompt returns. This installs the game’s graphics, fonts and icons.
 
-| Setup prompt | Answer for a router-only installation |
-|---|---|
-| Download GPT-OSS 20B, if offered | Press Enter to skip |
-| Allow fallback through your local FreeLLMAPI server | Type **y**, then Return |
-| Paste a FreeLLMAPI client key | Paste the unified or client key and press Return. The prompt hides your input. |
-| Allow automatic last resort through Codex | Press Enter to skip |
+## 4. Start Vesper
 
-Settings are saved in a plain-text file outside the game folder. The name still contains v54 in this release. Never upload it. Setup leaves any existing file unchanged.
-
-## 4. Verify the connection
+In the same terminal, run this command.
 
 ```sh
-npm run doctor
-npm run doctor -- --probe
+npm run freellmapi
 ```
 
-Look for **FreeLLMAPI catalog reachable**. The probe sends a small provider request and should print **FreeLLMAPI returned a live answer**. An Ollama memory warning and disabled Codex are fine for this route. A listed catalog alone only checks that the router answered. If the probe fails, use the table below.
+When prompted, return to **Keys → Unified API key → Copy**. Paste into the terminal with **Command-V** on Mac or **Ctrl-Shift-V** in Windows Terminal and most Linux terminals. **The input stays blank while you paste.** Press Enter once.
 
-## 5. Generate your first game
+Look for these two lines.
 
-Run `npm start` and leave the window open. Visit [Vesper on port 4219](http://127.0.0.1:4219/). The file you double-click for offline play cannot call the writer.
-
-1. Open **World editor** and look for **FreeLLMAPI connected**. Close the editor and select the floating **World forge** crystal.
-2. Try “Make a garden where a metal seed skates left and right. Space reverses gravity. Collect three sun drops in 40 seconds.”
-3. Choose **Generate an arcade game · AI**. Review the writer name and controls, then select **Begin trial**. The procedural preview and saved games do not exercise the router.
-4. During play choose **Rewrite**. Try “Give me a short dash after every gravity flip. Keep my score.” Generate the replacement and review it. Choose **Apply to current run** when available. If the preview is unsuitable, keep your current run.
-5. Stop a terminal launch with Control-C. Next time, start FreeLLMAPI and run `npm start` in the game folder. Mac users can also use **Play.command**.
-
-## Troubleshooting
-
-| Symptom | Next check |
-|---|---|
-| npm cannot find package.json | Open Terminal inside the extracted folder containing that file. |
-| npm is unknown | Install Node.js, close Terminal and open it again. In PowerShell try npm.cmd if scripts are restricted. |
-| Setup says existing settings were left unchanged | Open the settings file described below. Update the existing entry, save, restart Vesper and run the probe. |
-| Fallback off or unrecognized key | Use the router's unified key. Check for accidental spaces, a skipped prompt or local-only mode. |
-| 401 or 403 | Copy a current router key. Check provider access and reauthorize the provider in its dashboard. |
-| Catalog unreachable | Verify the router is running on 127.0.0.1 port 3001 with a working key. A remote router URL is unsupported here. |
-| Catalog reachable but probe fails | Check the dashboard's request log, available models and provider quota. The default probe uses auto:fast. Try an exact model ID below. |
-| 429 or a slow response | Wait for quota reset or enable another provider. A second attempt can consume quota. |
-| No verified response | Try a shorter wish with explicit controls and a goal. A provider can answer with invalid game code. Check the router log before retrying. |
-| AI buttons absent | Use the server URL and open World forge. Offline mode includes saved examples only. |
-| Port 4219 already in use | Stop the previous terminal launch or use the existing game if it is yours. |
-
-### Change settings or replace a leaked key
-
-Revoke the old key in the system that issued it. Generate a replacement there. Use Finder's Go to Folder with `~/.vesper`, Windows Explorer with `%USERPROFILE%\.vesper`, or open the hidden .vesper folder in your home directory. Edit **settings-v54.env** with a plain-text editor. Keep one assignment per line, with no spaces around the equals sign. Replace the placeholder and keep the file private.
-
-```dotenv
-FREELLMAPI_KEY=PASTE_YOUR_ROUTER_KEY_HERE
-VESPER_LOCAL_MODE=off
-VESPER_CODEX=0
+```text
+FreeLLMAPI catalog connected. Open the game link below.
+http://127.0.0.1:4219
 ```
 
-This configuration skips Ollama and Codex. Remove any `VESPER_LOCAL_ONLY=1` entry to allow external fallback. Shell environment variables take priority over the file. To test a specific model, add `VESPER_MODEL=` followed by an exact chat model ID from your router. This selects the probe model and adds it to the game's candidate list. The game may still route to another model. Restart after editing.
+Keep the terminal open. Visit **[Vesper on port 4219](http://127.0.0.1:4219/)**. The dashboard on port 3001 stays open separately. The connection message means Vesper could read the catalog. The next step checks that a provider can write a game.
 
-For the full router reference see [FreeLLMAPI upstream](https://github.com/tashfeenahmed/freellmapi). Return to the [game README](../README.md).
+## 5. Make the garden
+
+Click **World forge**, the blue crystal to the right of the skull. Paste this wish.
+
+> Make a magnetic garden. Left and Right move a seed. Space flips gravity. Collect three sun drops in 40 seconds.
+
+![The World forge dialog with the garden wish filled in. Generate an arcade game · AI is the third button below the wish.](images/world-forge.png)
+
+Click **Generate an arcade game · AI**. **Build from mechanics** uses the built-in games instead. The AI can take up to a minute. Your wish and previous design may go to an external provider. Keep personal information out of them.
+
+When you see the title, controls and goal, select **Begin trial**. In our test, the writer named this game *Magnetica*. Your version may differ.
+
+Try **Rewrite** during play. Ask for “a short dash after every gravity flip, keeping my score.” Choose **Generate a replacement**, then review the new rules. Choose **Apply to current run** to try them without restarting, or **Keep current run** to decline.
+
+## Next time
+
+Press **Control-C** in the terminal to stop Vesper. The launcher keeps the pasted key in memory for that session. Next time, open FreeLLMAPI, run `npm run freellmapi` from the game folder and paste the key again. You can skip installation.
+
+## Add a provider if needed
+
+If the first wish fails or you want to use your own allowance, one working provider is enough.
+
+1. Sign in to [Groq Console](https://console.groq.com/keys). Create an API key for Vesper and copy it. Check the account’s usage limits and pricing before enabling billing.
+2. In **FreeLLMAPI → Keys → Providers**, select **Add key**. Choose **Groq**, paste the Groq key and save. Check that the provider is enabled. Use **Check all** to check its status.
+3. Retry the wish in Vesper. Keep using the same FreeLLMAPI unified key in the terminal.
+
+You can also use [Google AI Studio](https://aistudio.google.com/apikey) with the corresponding provider in FreeLLMAPI. [FreeLLMAPI’s provider reference](https://github.com/tashfeenahmed/freellmapi/blob/main/docs/en/providers/01-supported-platforms.md) lists other options.
+
+## If you get stuck
+
+| What you see | What to do |
+| --- | --- |
+| npm unknown or command not found | Reopen Terminal after installing Node.js. On Windows, try `npm.cmd` in place of `npm`. |
+| Cannot find package.json | Check step 3. Open the extracted folder containing that file before running npm. |
+| Missing script freellmapi | Download the current **source ZIP** above. Earlier releases predate this command. |
+| Port 3001 unreachable | Launch FreeLLMAPI on the same computer. Check that its dashboard opens. |
+| Key rejected or HTTP 401/403 | Copy the current **Unified API key**. If you exposed it, regenerate it in FreeLLMAPI and reconnect your apps. |
+| EADDRINUSE or port 4219 busy | Stop the previous Vesper terminal with Control-C, then start the new command. |
+| No AI buttons | Open the server link from step 4, then click **World forge**. The offline HTML cannot reach the router. |
+| No verified response | Look at FreeLLMAPI’s request log. A provider may be unavailable, slow or returning invalid game code. Try the short garden wish or connect a provider above. |
+| HTTP 429 | Wait for quota to reset or use another provider. Repeated requests can consume more quota. |
+
+[Back to Vesper](../README.md) · [Report a problem without sharing keys](https://github.com/ivy00johns/Vesper-Worldforge/issues)

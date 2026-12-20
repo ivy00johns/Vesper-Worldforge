@@ -42,3 +42,22 @@ The original lab and its benchmark are retained for comparison. The historic pro
 ## Sharing a change
 
 Keep local settings, temporary logs and node_modules out of commits. Include the wish, controls, outcome, browser and build in bug reports. Check exported JSON for private text before posting it. Never post authorization headers or settings files.
+
+## Writer configuration
+
+The guided **npm run freellmapi** session checks the local model catalog, then uses FreeLLMAPI's auto:fast route for up to 60 seconds per invention. It bypasses local inference and Codex for this process. The 14.5-second routing budget above applies to the multi-writer path started with **npm start**. The older **npm run setup** wizard configures that separate path.
+
+| Environment variable | Default and use |
+| --- | --- |
+| `FREELLMAPI_KEY` | The guided launcher prompts privately when unset. A value supplied by the shell skips the prompt. |
+| `VESPER_MODEL` | Optional exact model ID. Overrides auto:fast in a guided session. |
+| `VAULT_PORT` | 4219. Change the game port if another instance is running. |
+| `VESPER_LOCAL_MODE` | With npm start, local inference is skipped below 24 GiB. Set off to disable it. |
+| `VESPER_LOCAL_ONLY` | With npm start, set 1 to disable external writers. |
+| `VESPER_CODEX` | With npm start, set 1 to enable fallback through a signed-in Codex CLI. |
+
+Existing multi-writer settings live in `~/.vesper/settings-v54.env`. A guided launch explicitly selects external routing, even if the saved settings specify local-only mode. Use the offline file for play without network requests.
+
+## Local API overview
+
+The game binds to loopback. The browser reads **GET /status** for writer availability and sends a wish to **POST /invent** as JSON with text, optional previous blueprint in base and optional mode ritual. The server requires a matching browser Origin and application/json. A successful response contains a validated blueprint and writer name. A failed generation can return HTTP 200 with fallback set to true and a reason. The browser handles that as a failed draft.
