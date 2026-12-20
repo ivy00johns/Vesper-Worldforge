@@ -5,7 +5,7 @@ import {prove,guard} from '../src/lab/proof-v44.js'
 import {step} from '../src/runtime/reality.js'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
-const dir='artifacts/timing-v54-'+process.pid
+const dir='artifacts/timing-v64-'+process.pid
 fs.mkdirSync(dir,{recursive:true})
 console.log(dir)
 const put=(name,obj)=>fs.writeFileSync(dir+'/'+name+'.json',JSON.stringify(obj),{flag:'wx'})
@@ -23,7 +23,7 @@ async function chain(prompts,i){
  run={...fresh(),...saved.wager}
  s={w:saved.state,m:saved.memory}
  prev={code:saved.source,pilot:saved.wager.previousPilot}
- history=saved.history
+ history=saved.history||[]
  lineage=false
  }
  const req={text,provider:'sprint',state:s.w,memory:s.m,source:edit?prev.code:'',history:history.slice(-4),wager:{...briefing(run,run.theme,edit),previousPilot:edit?prev.pilot:undefined}}
@@ -76,7 +76,7 @@ async function chain(prompts,i){
  if(!success){
  results.push({n,total:Math.round(performance.now()-t0),lineage,reset,attempts})
  if(fixtures)reset=true
- else if(edit){run=advance(fallback.run);state=fallback.state}
+ else if(edit){run=advance(fallback.run);state=fallback.state;lineage=false}
  else throw Error('Chain requires repair at '+n)
  }
  }

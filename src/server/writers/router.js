@@ -13,10 +13,15 @@ export function optionsFor(id) {
 export function candidates(data) {
  const eligible = data.filter(m=>typeof m.id==='string' && m.id &&
   !['auto','fusion','ollama'].includes(m.id) && !m.id.startsWith('auto:') &&
+  !/(?:^|[-_/])(?:guard|safeguard|nemoguard|embed|translate|rerank|moderation|safety)(?:[-_/]|$)/i.test(m.id) &&
   m.available!==false && (!m.execution_status || m.execution_status==='ready') &&
   (!m.context_window || m.context_window>=6144) &&
   (!m.type || ['chat','text','llm'].includes(m.type)))
- const rank = m => (m.execution_status==='ready'?0:2) + (m.supported_parameters?.includes('response_format')?0:1)
+ // Cold start only. Prefer structured output and low-latency variants.
+ const rank = m => (m.execution_status==='ready'?0:8) +
+  (m.supported_parameters?.includes('response_format')?0:4) +
+  (/[-_](lite|fast|instant)(-|$)/i.test(m.id)?0:1) +
+  (/reasoning/i.test(m.id)?2:0)
  eligible.sort((a,b)=>rank(a)-rank(b))
  capabilities.clear()
  for(const m of eligible)capabilities.set(m.id,m.supported_parameters)
@@ -54,6 +59,9 @@ export function router(now=Date.now){
   const i=queue.findIndex((id,i)=>i>0&&!info(id).tried)
   if(i>1)queue.splice(1,0,...queue.splice(i,1))
  }
+ // Give the proxy's own routing a chance even in a crowded catalog.
+ const fast=queue.indexOf('auto:fast')
+ if(fast>3)queue.splice(3,0,...queue.splice(fast,1))
  const start=now()
  async function run(id){
  const s=info(id),at=now()
@@ -62,8 +70,11 @@ export function router(now=Date.now){
  const entry={id,at:at-start}
  log.push(entry)
  try{
- const program=await request(id,scope)
- scope.throwIfAborted()
+ // Keep one long-running candidate alive while rotating stalled challengers.
+ const attempt=pending.size && queue.length && log.length<6 && limit>9000
+  ? AbortSignal.any([scope,AbortSignal.timeout(8000)]) : scope
+ const program=await request(id,attempt)
+ attempt.throwIfAborted()
  s.miss=0;s.ms=Math.round((s.ms??(now()-at))*.6+(now()-at)*.4)
  entry.outcome='verified'
  return {id,program}
@@ -79,7 +90,11 @@ export function router(now=Date.now){
  }finally{s.active--;entry.ms=now()-at}
  }
  function launch(){
- const id=log.length<6 && queue.shift()
+ // Another simultaneous wish may have started a model or received a 429.
+ const eligible=queue.filter(id=>info(id).until<=now())
+ const id=log.length<6 && (eligible.find(id=>!info(id).active) || eligible[0])
+ if(!id){queue.length=0;return}
+ queue.splice(queue.indexOf(id),1)
  if(id)pending.set(id,run(id))
  }
  let winner
@@ -89,7 +104,7 @@ export function router(now=Date.now){
  while(pending.size&&!scope.aborted){
  let timer
  const events=[...pending.values()]
- if(pending.size<2&&queue.length&&log.length<6)events.push(new Promise(resolve=>timer=setTimeout(()=>resolve(null),Math.max(0,500-(now()-start)))))
+ if(pending.size<2&&queue.length&&log.length<6)events.push(new Promise(resolve=>timer=setTimeout(()=>resolve(null),Math.max(0,180-(now()-start)))))
  const found=await Promise.race(events)
  clearTimeout(timer)
  if(!found){launch();continue}
