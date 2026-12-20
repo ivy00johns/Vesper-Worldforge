@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
-import {router,models} from '../src/server/writers/router.js'
+import {router,candidates,optionsFor} from '../src/server/writers/router.js'
 import test from 'node:test'
+const models=['a','b','c','d']
 const [a,b,c]=models
 const signal=new AbortController().signal
 const slow=(_,signal)=>new Promise((_,reject)=>signal.addEventListener('abort',()=>reject(signal.reason),{once:true}))

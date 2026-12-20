@@ -71,7 +71,7 @@ export async function forge(req,signal){
  async function fallback(){
  if(proxy){
  const ids=await available(scope)
- const {winner,log}=await route(ids,draft,scope)
+ const {winner,log}=await route(ids,draft,scope,20000)
  routes.push(...log)
  if(winner)return winner
  }

@@ -1,7 +1,7 @@
 import { endpoint } from '../free-api.js'
 import {writeLocal} from './local.js'
 import {proxy,backup,skipLocal,only} from '../settings.js'
-import {router,available} from './router.js'
+import {router,available,optionsFor} from './router.js'
 import {codex} from './inference.js'
 import {validate} from '../../games/design.js'
 import {checkScript} from '../../games/invention.js'
@@ -33,14 +33,14 @@ export async function invent(data,signal){
  if(proxy){
  // In the guided session let the router select from this user's enabled providers.
  const guided=process.env.VESPER_ROUTER_SESSION==='1'
- const ids=guided?[process.env.VESPER_MODEL||'auto:fast']:await available(signal)
+ const ids=await available(signal)
  async function generate(model,scope,feedback=''){
  const messages=[{role:'system',content:system},{role:'user',content:input}]
  if(feedback)messages.push({role:'user',content:feedback})
  const body={model,temperature:.32,max_tokens:guided?7600:2950,messages}
- if(guided)body.reasoning_effort='low'
+ Object.assign(body,optionsFor(model))
  // Some keyless providers support chat but reject a structured output parameter.
- if(!guided||!feedback)body.response_format={type:'json_object'}
+ if(feedback)delete body.response_format
  const r=await fetch(endpoint('chat/completions'),{method:'POST',signal:scope,redirect:'error',headers:{Authorization:'Bearer '+process.env.FREELLMAPI_KEY,'Content-Type':'application/json'},body:JSON.stringify(body)})
  if(!r.ok)throw Object.assign(Error('Writer declined'),{status:r.status,delay:1000*Number(r.headers.get('retry-after'))})
  const answer=await r.json()
@@ -54,7 +54,18 @@ export async function invent(data,signal){
  throw Object.assign(Error('Invalid draft'),{problem})
  }
  }
+ if(!process.env.VESPER_MODEL){
+ let last
+ const {winner,log}=await route(ids,async (id,s)=>{
+ try{return await generate(id,s,last?.problem?'Previous draft failed '+last.problem+'. Return compact complete valid JSON only.':'')}
+ catch(error){if(!s.aborted)last=error;throw error}
+ },signal,guided?60000:14500)
+ if(winner)return winner
  if(guided){
+ const reason=log.some(x=>x.outcome==='deadline')?'timeout':last?.status===429?'quota':[401,403].includes(last?.status)?'key':last?.problem||'provider'
+ throw Object.assign(Error('FreeLLMAPI request failed'),{reason})
+ }
+ }else if(guided){
  const timeout=AbortSignal.timeout(60000)
  const scope=AbortSignal.any([signal,timeout])
  try{
@@ -69,8 +80,10 @@ export async function invent(data,signal){
  throw Object.assign(Error('FreeLLMAPI request failed'),{reason})
  }
  }
+ else {
  const {winner}=await route(ids,generate,signal,14500)
  if(winner)return winner
+ }
  }
  if(backup&&!only)return {...parse(await codex(system+'\n'+input,signal)),writer:'Codex'}
  throw Error('No writer passed the checks')

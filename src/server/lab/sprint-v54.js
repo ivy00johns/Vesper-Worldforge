@@ -1,3 +1,4 @@
+import {optionsFor} from '../writers/router.js'
 import { endpoint } from '../free-api.js'
 import {writeLocal} from '../writers/local.js'
 import {codex} from '../writers/inference.js'
@@ -24,7 +25,7 @@ export async function generate(data,signal,model){
  }else if(data.provider==='compact'){
  raw=await codex(message+'\n'+input,signal)
  }else{
- const r=await fetch(endpoint('chat/completions'),{method:'POST',headers:{Authorization:'Bearer '+process.env.FREELLMAPI_KEY,'Content-Type':'application/json','Cache-Control':'no-cache'},body:JSON.stringify({model,temperature:.25,max_tokens:1800,...(model.startsWith('gpt-oss')?{reasoning_effort:'low'}:{}),response_format:{type:'json_object'},messages:[{role:'system',content:message},{role:'user',content:input}]}),signal})
+ const r=await fetch(endpoint('chat/completions'),{method:'POST',redirect:'error',headers:{Authorization:'Bearer '+process.env.FREELLMAPI_KEY,'Content-Type':'application/json','Cache-Control':'no-cache'},body:JSON.stringify({model,temperature:.25,max_tokens:4096,...optionsFor(model),messages:[{role:'system',content:message},{role:'user',content:input}]}),signal})
  const answer=r.ok?await r.json():null
  if(!r.ok){
  const retry=r.headers.get('retry-after')
@@ -33,9 +34,10 @@ export async function generate(data,signal,model){
  }
  served=answer.model||model
  if(r.headers.get('x-freellm-cache')?.toLowerCase()==='hit')throw Error('Cached completion')
+ if(answer.choices[0].finish_reason==='length')throw Error('Truncated response')
  raw=answer.choices[0].message.content;usage=answer.usage
  }
- const draft=JSON.parse(raw.trim().replace(/^```(?:json)?/,'').replace(/```$/,''))
+ const draft=JSON.parse(raw.replace(/<think>[\s\S]*?<\/think>/gi,'').trim().replace(/^```(?:json)?/i,'').replace(/```$/,''))
  if(Array.isArray(draft.colors))draft.colors=draft.colors.map(c=>typeof c==='string'&&/^#[a-f0-9]{3}$/i.test(c)?'#'+c.slice(1).split('').map(a=>a+a).join(''):c)
  const {replaceUpdate,replacePaint,...fields}=draft
  const d={...design,...(w.change?{cost:0}:{}),...fields}
