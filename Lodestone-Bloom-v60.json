@@ -1,0 +1,17 @@
+[
+  {
+    "kind": "custom",
+    "name": "Lodestone Bloom",
+    "unit": "point",
+    "help": "Left/Right arrows to skate. Space flips magnetic gravity. Gather all 3 golden sun drops in 40 seconds to win!",
+    "count": 3,
+    "seconds": 40,
+    "speed": 1,
+    "bonus": 0,
+    "mirror": false,
+    "seed": 295868379,
+    "color": "#45efd0",
+    "code": "if(s.x===undefined){s.x=-6.5;s.y=-2.9;s.v=0;s.vy=0;s.p=-1;s.held=false;s.got=[false,false,false];s.score=0}if(!s.won&&!s.lost){if(keys.action&&!s.held){s.p=-s.p;s.vy=s.p*3} s.held=keys.action;s.v=(s.v+((keys.right?1:0)-(keys.left?1:0))*1.05)*.86;s.x=Math.max(-7.55,Math.min(7.55,s.x+s.v*dt));s.vy+=s.p*24*dt;s.y+=s.vy*dt;if(Math.abs(s.y)>2.9){s.y=s.y>0?2.9:-2.9;s.vy=0}}for(let j=-1;j<=1;j+=2){let c=j<0?'#35eac0':'#ed69bb';put('box',0,j*3.72,16,.56,'#173653');put('box',0,j*3.43,16,.09,c);for(let i=0;i<8;i++){let x=-7+i*2;let h=.22+.13*Math.sin(i*4+j+t*2);put('box',x,j*(3.42-h/2),.055,h,'#48bd94');put('gem',x+.08,j*(3.42-h),.25,.16,c,j*.6);put('orb',x-.12,j*(3.42-h-.04),.1,.1,'#a6ffdb')}}for(let i=0;i<5;i++){put('orb',-6+i*3,Math.sin(i*7+t*.7)*1.8,.06,.06,'#627fb5')}let drops=[[-4,2.7],[.5,-2.7],[5.6,2.7]];for(let i=0;i<3;i++){if(s.got[i])continue;let x=drops[i][0],y=drops[i][1]+Math.sin(t*3+i)*.12;put('ring',x,y,.88,.88,'#ff963c',t);put('gem',x,y,.55,.68,'#ffdc46',t*.8);put('orb',x-.07,y+.1,.17,.17,'#fff9b2');if(!s.lost&&!s.won&&(s.x-x)**2+(s.y-y)**2<.57){s.got[i]=true;s.score++}}let c=s.p<0?'#35eac0':'#ed69bb';put('ring',s.x,s.y,.88,.88,c,t*2);put('orb',s.x,s.y,.67,.67,'#91aac8');put('orb',s.x-.07,s.y+.08,.46,.46,'#dceeff');put('box',s.x,s.y,.31,.075,'#253853');if(s.p>0)put('box',s.x,s.y,.075,.31,'#253853');put('gem',s.x,s.y+s.p*.51,.2,.24,c);if(s.score===3)s.won=true;s.label=s.won?'Garden awakened!':s.lost?'Sunset!':('Sun drops '+s.score+'/3  |  '+(s.p<0?'SOUTH':'NORTH'))",
+    "writer": "Codex"
+  }
+]

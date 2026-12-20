@@ -1,0 +1,18 @@
+@import url('/style-v18.css');
+@media(max-height:640px){
+ body:not(.arcade):not(.duel):not(.running) footer{gap:6px;max-width:100%}
+ footer button{white-space:nowrap;font-size:16px;padding:0 4px;gap:5px}
+ footer em{display:none}
+}
+@media(max-height:460px) and (orientation:landscape){
+ body:not(.arcade):not(.duel):not(.running) main{width:min(57vw,540px);bottom:4px}
+ body:not(.arcade):not(.duel):not(.running) #world{max-height:22vh;padding:3px 6px;margin-bottom:3px}
+ body:not(.arcade):not(.duel):not(.running) p{font-size:16px;line-height:1.04;max-height:2.12em;background:#080911a8;border-radius:5px;margin:2px auto 5px;padding:0 4px}
+ body:not(.arcade):not(.duel):not(.running) main form{height:39px;padding:3px 6px 3px 12px}
+ body:not(.arcade):not(.duel):not(.running) main form button{height:30px}
+ body:not(.arcade):not(.duel):not(.running) footer button{font-size:15px;padding:0 2px;gap:3px}
+ footer svg{display:none}
+}
+@media(max-width:710px) and (orientation:landscape) and (max-height:460px){
+ body:not(.arcade):not(.duel):not(.running) main{width:66vw}
+}

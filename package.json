@@ -1,0 +1,21 @@
+{
+  "name": "skull-chamber",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node server-v60.js",
+    "doctor": "node doctor-v54.mjs",
+    "setup": "node setup-v54.mjs",
+    "benchmark": "node timing-v54.mjs",
+    "test": "node --test *test-v*.mjs"
+  },
+  "dependencies": {
+    "three": "0.180.0",
+    "@fontsource/cinzel": "^5",
+    "@fontsource/crimson-pro": "^5",
+    "lucide": "^0.544.0"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}

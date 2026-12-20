@@ -1,0 +1,66 @@
+@import url('/style-v4.css');
+#challenge,#cancel{color:var(--gold)}
+#cancel{font-size:17px;padding:8px 18px;border:1px solid var(--edge);margin-top:7px;border-radius:5px}
+.waiting footer{display:none}
+.duel canvas{pointer-events:none}
+.duel .shade{background:linear-gradient(90deg,transparent 23%,#050610b8 68%,#06070ce8),linear-gradient(#04040baa,transparent 28%,transparent 47%,#04040bef 87%)}
+.duel main{left:26%;width:min(45vw,640px);bottom:5dvh}
+.duel p{font-size:clamp(19px,3.2vh,27px);margin-bottom:14px}
+aside{position:fixed;right:6vw;top:54%;transform:translateY(-50%);width:min(39vw,490px,calc(100dvh - 115px));padding:14px 22px 17px;background:radial-gradient(ellipse at 50% 0%,#20202e,#0c0c15 88%);border:1px solid #bb9254;border-radius:12px;box-shadow:0 16px 60px #000b,inset 0 0 0 4px #100e16,inset 0 0 0 5px #c598522b;--board:min(100%,calc(100dvh - 335px));text-align:center}
+.rail,#contract,#actions{display:flex;align-items:center;justify-content:center;gap:12px}
+.rail{height:32px;position:relative;padding:0 28px}
+#title{font-size:16px;letter-spacing:.12em;display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#leave{position:absolute;right:-12px;top:-7px;width:42px;height:42px;color:#d1b38b}
+#contract{margin:8px 0 14px;text-align:left;line-height:1.15}
+#rule{font-size:19px;font-weight:400}
+#stake{font-size:16px;color:#cebea5;margin-top:3px}
+#motif{display:grid;grid-template-columns:repeat(var(--w),1fr);gap:2px}
+#motif i{background:#47404a;width:min(9px,calc(46px / var(--dim)));height:min(9px,calc(46px / var(--dim)));border-radius:1px}
+#motif .lit{background:#f7c679;box-shadow:0 0 6px #ffbe5966}
+#grid{display:grid;grid-template-columns:repeat(var(--n),1fr);grid-template-rows:repeat(var(--n),1fr);width:var(--board);margin:auto;aspect-ratio:1;gap:4px}
+#grid button{position:relative;background:linear-gradient(140deg,#282939,#191927);border:1px solid #524857;border-radius:6px;opacity:1;min-width:0;padding:0;box-shadow:inset 0 2px #ffffff08}
+#grid button:hover:enabled{border-color:#edbf77;background:#352c23}
+#grid .you:before,#grid .you:after{content:'';position:absolute;width:68%;height:7%;background:#ffd389;transform:rotate(45deg);box-shadow:0 0 12px #ea9b3644;border-radius:4px}
+#grid .you:after{transform:rotate(-45deg)}
+#grid .skull:before{content:'';position:absolute;width:58%;aspect-ratio:1;background:radial-gradient(circle,transparent 52%,#69eff7 55% 69%,transparent 71%);filter:drop-shadow(0 0 6px #33eefa70)}
+#grid .latest{border-color:#75b8c8}
+#grid .match{background:#604322;border-color:#ffd389}
+#turn{font-size:18px;margin:10px 0 7px}
+#actions button{padding:6px 14px;min-height:36px;font-size:17px;border:1px solid #9a794c;border-radius:5px;color:#ebcfaa}
+#actions button:first-child{background:#e4ba78;color:#21160d}
+@media(max-width:760px) and (orientation:portrait){
+ .duel canvas{transform:scale(1,.49);transform-origin:top}
+ .duel .shade{background:linear-gradient(transparent 18%,#080710 48%)}
+ .duel header>div,.duel nav #book{display:none}
+ .duel nav{margin-left:auto}
+ .duel main{left:50%;width:94vw;bottom:6px}
+ .duel #speaker{display:none}
+ .duel p{font-size:18px;max-height:2.4em;margin:4px 0 8px}
+ .duel footer{margin-top:1px}
+ aside{top:26dvh;right:50%;transform:translateX(50%);width:min(94vw,430px);--board:min(100%,calc(74dvh - 330px));padding:9px 12px}
+ #contract{margin:1px 0 6px}
+ #turn{margin:6px 0}
+ #rule{font-size:17px}
+ #stake{font-size:15px}
+}
+@media(max-height:680px) and (orientation:portrait){
+ .duel canvas{transform:scale(1,.3)}
+ aside{top:16dvh;--board:min(100%,calc(84dvh - 303px))}
+}
+@media(max-width:540px){footer{gap:4px}footer button{font-size:15px;gap:4px;padding:0 4px}footer em{display:none}}
+@media(orientation:landscape) and (max-height:640px){
+ .duel header nav{position:fixed;right:50%;top:10px;gap:4px}
+ .duel #book span,.duel header h1,.duel header small,.duel #speaker{display:none}
+ .duel nav button{height:36px;min-width:34px;padding:0 6px}
+ .duel .goal{font-size:14px;max-width:20vw}
+ .duel main{bottom:1px}
+ .duel p{font-size:17px;margin:2px 0 6px;max-height:2.35em}
+ .duel input{font-size:16px}
+ .duel form{gap:6px;padding-left:10px}
+ aside{top:50%;right:2vw;width:45vw;padding:6px 10px;--board:min(100%,calc(100dvh - 158px))}
+ .rail{height:24px}
+ #contract{margin:3px 0 5px}
+ #stake,#rule{font-size:15px}
+ #turn{font-size:16px;margin:4px 0}
+ #actions button{font-size:15px;padding:4px 9px;min-height:31px}
+}

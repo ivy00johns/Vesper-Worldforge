@@ -1,0 +1,20 @@
+import {verifyPilot} from './pilot-v52.js'
+import {guard} from './proof-v44.js'
+import {step} from './reality-v23.js'
+process.once("message",({p,base})=>{
+try{
+ const tape=[]
+ const {start,pilot}=verifyPilot(p,base,tape)
+ // Check the game also handles the movement and power keys outside its winning route.
+ for(const hold of [false,true]){
+ let s=start
+ for(let i=0;i<28;i++){
+ const k={right:true,up:i===1,action:hold||i<2||i===12,down:i===7,relics:base.relics}
+ s=step(p.code,s,'tick',k)
+ guard(s,base)
+ if(s.m.cleared)break
+ }
+ }
+ process.send({pilot,frames:tape.length})
+}catch(err){process.send({error:err.message.slice(0,240)})}
+})
