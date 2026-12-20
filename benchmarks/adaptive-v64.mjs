@@ -81,8 +81,6 @@ async function chain(prompts,i){
  }
  }
 }
-for(let i=0;i<runs.length;i+=2){
- await Promise.all(runs.slice(i,i+2).map((prompts,j)=>chain(prompts,i+j)))
-}
+for(const [i,prompts] of runs.entries())await chain(prompts,i)
 put('results',results.sort((a,b)=>a.n-b.n))
 console.log('Verified',results.filter(x=>x.provider).length,'under 5s',results.filter(x=>x.provider&&x.total<5000).length)

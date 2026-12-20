@@ -3,11 +3,11 @@ import { endpoint } from '../free-api.js'
 import {writeLocal} from '../writers/local.js'
 import {codex} from '../writers/inference.js'
 const brief=`Write an original side-scrolling platformer extension. Return one compact JSON object, no analysis. Minify JS without removing art or powers. Use these exact fields:
-{title,goal (controls in <120 chars),reply (one witty sentence),relic (new prize name under 28 chars),prize (3..12 gold),cost (integer),effect (brief active ability),colors:[dark sky,shadow,bright edge,accent] four contrasting #rrggbb strings,ledges:[[left,y,width],...],update,paint,pilot}.
+{title,goal (controls in <120 chars),reply (one witty sentence),relic (new prize name under 28 chars),prize (3..12 gold),cost (integer),effect (brief active ability),colors:[sky,haze,edge,accent] four contrasting #rrggbb strings,ledges:[[left,y,width],...],update,paint,pilot}.
 Design 5-6 wide floating ledges starting [0,200,130]. Gaps 30..50, widths 115..150, y from 135..215 changing by 10..35. Reach last center. Engine ALREADY implements gravity, jumps, collision, art, avatar, controls and camera.
 Write these 3 independent JS BODY strings, no wrapper, no comments:
-update runs before movement each tick 30fps. Implement ONLY the novel power, succinctly. Engine sets m.vx to +/-4 or 0 before your code, sets m.vy=-10 on grounded Up. Then your code runs. Then engine adds .7 gravity and applies velocity and collision. m.x,m.y feet, y down, m.g grounded, m.t tick, k.action Space held, k.up/down/right/left, press.action/press.down rising edges. L fresh array of [x,y,width] ledges. No browser APIs or timers. Use tick countdowns only. Show both passive and activated behavior. Store extra finite numbers or booleans on m, initialize with ??=. Never integrate position yourself except special powers. RELIC_RULE
-paint runs each frame with m,k,L. Draw detailed thematic objects hanging from EACH platform with L.forEach(([x,y,w],i)=>{...}) plus visible power effects. rect(x,y,w,h,color) dot(x,y,r,color) in world coords. Use 7-10 shapes per platform with at most 84 visible shapes total and six-digit hex strings or color variables sky,haze,edge,accent. No random or external APIs.
+update runs before movement each tick 30fps. Implement ONLY the novel power, succinctly. Engine sets m.vx to +/-4 or 0 before your code, sets m.vy=-10 on grounded Up. Then your code runs. Then engine adds .7 gravity and applies velocity and collision. m.x,m.y feet, y down, m.g grounded, m.t tick, k.action Space held, k.up/down/right/left, press.action/press.down rising edges. L resets each frame. For persistent collision surfaces store [x,y,width] triples in m.solids, updated or removed by your logic. The engine collides with and draws them each tick. No browser APIs or timers. Use tick countdowns only. Show both passive and activated behavior. Store extra finite numbers or booleans on m, initialize with ??=. Never integrate position yourself except special powers. RELIC_RULE
+paint runs even BEFORE update with m,k,L. Guard uninitialized state. Only m persists between functions. Draw detailed thematic objects hanging from EACH platform with L.forEach(([x,y,w],i)=>{...}) plus visible power effects. rect(x,y,w,h,color) dot(x,y,r,color) in world coords. Use 7-10 shapes per platform with at most 84 visible shapes total and six-digit hex strings or color variables sky,haze,edge,accent. No random or external APIs.
 pilot is test player body with ONLY m,t,L. Host pilot already moves right and jumps 26px before edge. Return an object containing ONLY extra controls to demonstrate the ability early, use e.g. return {action:!m.g&&m.vy>2}. Pilot only: briefly exercise new controls early then release. Abilities themselves must work throughout play, even after waiting at spawn. Never override right or up. Jump lasts 27 frames. Must win via normal controls.
 EDIT protocol: Return only changed fields. On edits ALWAYS supply goal (updated controls), reply, and numeric prize matching the negotiated terms. On edits update and paint are ADDITIONS run AFTER existing code in separate scopes every tick. Do NOT repeat old mechanics or platform art. Use existing state to trigger additions. Bind to the requested trigger, never invent an extra key when an automatic effect is requested. Implement each phase for the requested number of ticks. Draw only extra effects. To explicitly remove or replace mechanics when requested, supply replaceUpdate:true with complete update, or replacePaint:true with complete paint. Preserve prior powers and controls otherwise. Provide complete pilot including early use of the equipped ability if any. Keep prize unless asked to change it. Keep goal updated with both controls. Do not include a wrapper, comments or markdown. Use compact code. No extra keys. Never use Math.random. Write vivid detailed art. Adapt the controls to the course and use power in pilot. Do not change existing ledges during an edit unless requested. Pilot must win and recover from falls. Avoid loops over large arrays.`
 export async function generate(data,signal,model){
@@ -17,7 +17,7 @@ export async function generate(data,signal,model){
  const design=prior?.startsWith('// design ')?JSON.parse(prior.split('\n')[0].slice(10)):old
  const payload={wish:text,round:w.round,carried:w.bag.at(-1),balance:state.gold,edit:w.change,design,memory,error:failure?.error,failed:failure?.code?.startsWith('// design ')?JSON.parse(failure.code.split('\n')[0].slice(10)):undefined}
  const rules=w.bag.length?'has is a read-only boolean for your equipped item. Gate the carried item power using if(has) and exercise it in pilot.':'All powers must work from the beginning. There is NO item system in this level. Do not use has, m.has or any unlock checks.'
- const message=brief.replace('RELIC_RULE',rules)
+ const message=(w.change?brief:brief.split('EDIT protocol:')[0]).replace('RELIC_RULE',rules)
  const input=JSON.stringify({...payload,pricing:w.change?'Additional cost 0. Keep existing deal unless changed.':w.round===1?'Free entry':'Ask a positive stake within balance',important:'Write ONLY the extra ability. Avoid ordinary movement or jump in update. '+rules,request:crypto.randomUUID()})
  let raw,usage,served
  if(model==='ollama'){
@@ -71,6 +71,7 @@ export function compile(d,item,usage){
  if(JSON.stringify(d).length>7000||title.length>100||reply.length>300||pilot.length>1100||goal.length>140)throw Error('Oversized design')
  const code='// design '+JSON.stringify(d)+'\n'+`
 const L=${JSON.stringify(ledges)},[sky,haze,edge,accent]=${JSON.stringify(colors)},has=(k.relics||[]).includes(${JSON.stringify(item||'')})
+const solids=()=>Array.isArray(m.solids)?m.solids.slice(0,16).filter(a=>Array.isArray(a)&&a.length>=3&&a.every(Number.isFinite)&&a[2]>0):[]
 const first=L[0],end=L[L.length-1],goal=end[0]+end[2]*.5
 const spawn=()=>Object.assign(m,{x:first[0]+30,y:first[1],vx:0,vy:0,t:0,g:true,face:1,cleared:false})
 if(m.x==null)spawn()
@@ -83,7 +84,7 @@ ${update}
  })()
  m._a=!!k.action;m._d=!!k.down;m._u=!!k.up
  let old=m.y;m.vy+=.7;m.y+=m.vy;m.x=Math.max(6,m.x+m.vx);m.g=false
- for(const [x,y,w] of L)if(m.vy>=0&&old<=y&&m.y>=y&&m.x>=x-5&&m.x<=x+w+5){m.y=y;m.vy=0;m.g=true}
+ for(const [x,y,w] of [...L,...solids()])if(m.vy>=0&&old<=y&&m.y>=y&&m.x>=x-5&&m.x<=x+w+5){m.y=y;m.vy=0;m.g=true}
  if(m.y>292||m.y< -180){let falls=(m.falls||0)+1;for(const a of Object.keys(m))delete m[a];spawn();m.falls=falls;u.tone=130}
  if(m.x>=goal&&m.g&&Math.abs(m.y-end[1])<1){m.cleared=true;u.tone=660}
 }
@@ -102,6 +103,7 @@ const backdrop=D.length
 ;(()=>{
 ${paint}
 })()
+for(const [x,y,w] of solids())rect(x,y,w,3,accent)
 for(const [x,y,w] of L){rect(x,y,w,5,edge);rect(x+4,y+5,w-8,4,haze)}
 const gy=end[1]-29+Math.sin(m.t*.1)*3
 dot(goal,gy,13,accent);dot(goal,gy,9,sky);dot(goal,gy,5,'#fff7be')

@@ -48,7 +48,7 @@ export function router(now=Date.now){
  }
  function score(id){
  const s=info(id)
- return (s.ms??4200)+s.active*1800+s.miss*1500+Math.min(600,s.tried*100)
+ return (s.ms??10000)+s.active*1800+s.miss*1500+(s.ms===null?Math.min(600,s.tried*100):0)
  }
  return async function route(ids,request,signal,limit=4000){
  const log=[],pending=new Map(),stop=new AbortController(),deadline=AbortSignal.timeout(limit)
@@ -61,7 +61,7 @@ export function router(now=Date.now){
  }
  // Give the proxy's own routing a chance even in a crowded catalog.
  const fast=queue.indexOf('auto:fast')
- if(fast>3)queue.splice(3,0,...queue.splice(fast,1))
+ if(fast>1 && info(queue[1]).ms===null && turn%4!==0 && info('auto:fast').miss<2)queue.splice(1,0,...queue.splice(fast,1))
  const start=now()
  async function run(id){
  const s=info(id),at=now()
