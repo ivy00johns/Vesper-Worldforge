@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- Grouped the game, runtime, local server and original lab under src. Setup, tests and benchmarks now have separate directories.
+- Added a reproducible offline build through `npm run build`. The player download and startup commands are unchanged.
+
 ## Worldforge v60
 
 ### Added

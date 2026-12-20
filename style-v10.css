@@ -1,9 +1,0 @@
-@import url('/style-v9.css');
-#hear{font-size:18px;padding:0 14px}
-#hear.talking{color:#85ffff;box-shadow:0 0 12px #73ede754;border-color:#55c3cf}
-#soundstatus{position:fixed;z-index:2;top:12%;right:3vw;background:#131221;color:#ffdead;border:1px solid #ba874a;padding:7px 12px;border-radius:6px;font-size:16px}
-.running .shade{background:radial-gradient(ellipse,#221b31,#080811);backdrop-filter:none}
-.running body>canvas,.running>canvas{visibility:hidden}
-@media(max-width:880px){#hear span{display:none}#hear{padding:0 5px}}
-@media(max-width:390px){header nav{gap:3px}header nav button{min-width:32px}#book{min-width:34px}#book b{display:none}header h1{font-size:16px}}
-@media(max-width:540px) and (orientation:portrait){.running main{bottom:10dvh}#crossing{top:41%}}

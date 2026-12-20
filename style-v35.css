@@ -1,9 +1,0 @@
-@import url('/style-v31.css');
-@media(max-height:650px) and (orientation:landscape){
-.inPact.arcade #world{width:min(61vw,calc((100dvh - 134px)*1.77));max-height:none}
-.inPact.arcade #controls button{min-height:39px}
-.inPact.arcade header>div{visibility:visible}
-.inPact.arcade header>div>*:not(#pact){display:none}
-.inPact.arcade #pact{position:fixed;left:6px;top:1px;margin:0;font-size:13px;padding:3px 6px}
-.inPact.arcade main p{max-height:4em;overflow:auto}
-}

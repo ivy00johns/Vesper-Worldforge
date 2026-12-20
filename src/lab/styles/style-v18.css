@@ -1,0 +1,20 @@
+@import url('./style-v16.css');
+.arcade #world{width:min(94vw,calc((100dvh - 410px)*1.77),730px);max-height:calc(100dvh - 268px)}
+#controls button{padding:2px 7px}
+#controls{gap:4px}
+#meter{max-height:2.3em;overflow:auto}
+.arcade #choices{max-height:88px;overflow:auto}
+.arcade #portal{touch-action:none}
+@media(max-height:650px) and (orientation:landscape){
+.arcade main{width:34vw;left:auto;right:1vw;bottom:0;height:calc(100dvh - 68px);justify-content:center;transform:none}
+.arcade #world{position:fixed;left:32vw;top:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);width:min(61vw,calc((100dvh - 150px)*1.77));max-height:98dvh;max-width:none}
+.arcade #world button{min-height:34px;margin-top:2px}
+.arcade header>div{visibility:hidden}
+.arcade p{max-height:5em}
+.arcade form{padding:4px}
+.arcade form>svg{display:none}
+}
+@media(max-height:680px) and (orientation:portrait){
+.arcade #world{width:min(94vw,calc((100dvh - 368px)*1.77))}
+}
+@media(max-width:370px){#controls button{min-width:33px;padding:2px 4px}}

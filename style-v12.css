@@ -1,4 +1,0 @@
-@import url('/style-v10.css');
-.running footer>#draft:not([hidden]){display:flex;color:#8be9e3}
-.running footer{gap:10px}
-@media(orientation:landscape) and (max-height:540px){.running footer{flex-wrap:wrap;gap:2px}}

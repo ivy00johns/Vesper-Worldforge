@@ -1,4 +1,0 @@
-@import url('/style-v35.css');
-@media(max-height:650px) and (orientation:landscape){
- body.inPact.arcade #world:not([hidden])~p{max-height:5.8em;font-size:16px;line-height:1.12}
-}

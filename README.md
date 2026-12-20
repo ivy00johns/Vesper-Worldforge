@@ -58,9 +58,9 @@ Generated code runs in a bounded QuickJS environment. A trial run checks drawing
 
 ## Tests and development
 
-- Run `npm test` for the local tests. The full game server entry is server-v60.js. The main scene is vault-v60.js. The writer contracts are in oracle-v60.js.
-- To rebuild the standalone file from a fresh extracted folder, install the optional bundler with `npm install --no-save --package-lock=false esbuild@0.28.2`, then run `node bundle-v60.cjs 60`. This creates Vesper-Worldforge-v60.html in the parent folder and refuses to overwrite it. The Blender gate is bundled. No Blender install is needed to play.
-- [Original lab](http://127.0.0.1:4219/?platformer=1) includes earlier voice and platformer work. The new courts use text and sound effects. The legacy folder, results-v54.csv and npm run benchmark describe the earlier platformer. They do not measure Worldforge.
+- Run `npm test` for the local tests. The full game server entry is src/server/server.js. The main scene is src/client/vault.js. The writer contracts are in src/server/writers/oracle.js.
+- To build the standalone game, run `npm ci` including developer tools, then `npm run build`. Open `dist/Play offline.html`. The bundled gate needs no Blender install.
+- [Original lab](http://127.0.0.1:4219/?platformer=1) includes earlier voice and platformer work. The new courts use text and sound effects. The docs/legacy folder, benchmarks/results-v54.csv and npm run benchmark describe the earlier platformer. They do not measure Worldforge.
 
 
 ## Known issues
@@ -70,9 +70,22 @@ Generated code runs in a bounded QuickJS environment. A trial run checks drawing
 - If the page is blank, open it in a WebGL 2 browser outside the ZIP preview. Try the server version if local files are restricted. The game needs graphics acceleration.
 - The local server is for your own machine. Keep credentials out of blueprints, screenshots, issue reports and commits.
 
+## Repository guide
+
+| Folder | Contents |
+| --- | --- |
+| [src/client](src/client) | Current game interface and Three.js environments |
+| [src/games](src/games) | Trial mechanics, wish parser and saved games |
+| [src/runtime](src/runtime) | QuickJS simulation and shared game state |
+| [src/server](src/server) | Local HTTP server, AI writers and model routing |
+| [src/lab](src/lab) | Original platformer and its browser workers |
+| [assets](assets) and [examples](examples) | Models, audio, recordings and shareable blueprints |
+| [scripts](scripts) | Setup, diagnostics, offline build and Blender tools |
+| [tests](tests) and [benchmarks](benchmarks) | Automated checks and performance measurements |
+
 ## Documentation map
 
 - [FreeLLMAPI installation and troubleshooting](docs/FreeLLMAPI-v60.md)
 - [Game architecture and developer checks](docs/Development-v60.md)
 - [Release notes](CHANGELOG.md)
-- [Historical platformer notes](legacy/README.md)
+- [Historical platformer notes](docs/legacy/README.md)
