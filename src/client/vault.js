@@ -38,6 +38,7 @@ function btn(text,fn,cls='',parent=paper){let b=el('button',text,parent,cls);b.o
 const para=text=>el('p',text),pair=()=>el('div','',paper,'pair')
 let request,original='',priorCode
 function dialog(name,eyebrow='The Unwritten Vault',lock=false){
+ request?.abort();request=null
  release();paper.replaceChildren();sheet.dataset.lock=lock?'yes':'no'
  el('small',eyebrow);el('h2',name)
  if(!lock)btn('×',()=>finished?vault():close(),'close').ariaLabel='Close'
@@ -184,14 +185,31 @@ async function write(text,error,base=null,mode='arcade'){
  if(!text.trim()){error.textContent='Describe a world first.';return}if(request)return
  const controller=new AbortController();request=controller
  const token=session
- error.textContent='Writing and checking a new game…'
+ const since=performance.now()
+ error.setAttribute('role','status')
+ const update=()=>{error.textContent='Writing and checking the game… '+Math.floor((performance.now()-since)/1000)+'s'+(game?' • Trial paused':'')}
+ update()
+ const timer=setInterval(update,1000)
+ const cancel=btn('Cancel request',()=>controller.abort())
+ error.after(cancel)
+ const messages={
+ timeout:'The writer timed out. Try a shorter wish or change providers in FreeLLMAPI.',
+ quota:'Provider quota reached. Wait for a reset or enable another provider in FreeLLMAPI.',
+ key:'FreeLLMAPI rejected the key. Restart with your current unified key.',
+ provider:'No provider answered. Check FreeLLMAPI is running and review the request log.',
+ format:'The writer returned unreadable game data. Try a shorter wish or another model.',
+ validation:'The draft failed the play check. Try simpler rules or another model.',
+ truncated:'The writer ran out of space. Try fewer mechanics or another model.'
+ }
  try{
  const r=await fetch('/invent',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,base,mode}),signal:controller.signal})
  const data=await r.json()
- if(!data.code)throw Error('No verified response. Check the server’s writer setup or use the offline forge.')
+ if(!data.code)throw Error(messages[data.reason]||'No verified response. Check the server’s writer setup or use the offline forge.')
  const s=validate(data);testGame(s)
  if(error.isConnected&&token===session&&sheet.open)offer([s],data.writer)
- }catch(e){error.textContent=e.message}finally{request=null}
+ }catch(e){
+ error.textContent=(controller.signal.aborted?'Request cancelled.':e.message)+(game?' Your run is still paused.':'')
+ }finally{clearInterval(timer);cancel.remove();if(request===controller)request=null}
 }
 function offer(list,source='Procedural build'){
  const s=list[0]

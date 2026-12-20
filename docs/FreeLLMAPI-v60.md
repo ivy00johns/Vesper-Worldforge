@@ -16,7 +16,7 @@ Choose your computer below. Install **one** version and leave it running.
 | Windows | Install [FreeLLMAPI from the Microsoft Store](https://apps.microsoft.com/detail/9PBN6G8K2B7F). Start the app and open the dashboard from its tray icon. |
 | Linux | Use the [official installation instructions](https://github.com/tashfeenahmed/freellmapi#quick-start). Keep the default port **3001**. |
 
-Open the dashboard from the app or visit [localhost:3001](http://localhost:3001/). If you see **Create your account**, create the login for this dashboard. The desktop app may take you straight in.
+On Mac or Windows, open the **dashboard inside the app**. If you only see a menu bar icon, reopen the app or choose the dashboard from its menu. Desktop normally uses port **31415**. For Docker, open [localhost:3001](http://localhost:3001/). If you see **Create your account**, create the login for this dashboard. The desktop app may take you straight in.
 
 Look under **Models**. If you see **No-key providers are on**, try them first. You may be able to play without signing up with a provider. Availability and quotas vary. If you need to connect a provider, [follow the Groq example below](#add-a-provider-if-needed).
 
@@ -60,14 +60,14 @@ npm run freellmapi
 
 When prompted, return to **Keys → Unified API key → Copy**. Paste into the terminal with **Command-V** on Mac or **Ctrl-Shift-V** in Windows Terminal and most Linux terminals. **The input stays blank while you paste.** Press Enter once.
 
-Look for these two lines.
+Look for **Open Vesper at**. A typical desktop launch prints these lines.
 
 ```text
-FreeLLMAPI catalog connected. Open the game link below.
-http://127.0.0.1:4219
+FreeLLMAPI catalog connected on port 31415.
+Open Vesper at http://127.0.0.1:4219/
 ```
 
-Keep the terminal open. Visit **[Vesper on port 4219](http://127.0.0.1:4219/)**. The dashboard on port 3001 stays open separately. The connection message means Vesper could read the catalog. The next step checks that a provider can write a game.
+Keep both FreeLLMAPI and the terminal open. **Open the exact address printed in your terminal.** If 4219 was busy, Vesper tries the next available port through 4229. An old bookmark may open a different version of Vesper. Each port has its own browser save. The connection message means Vesper could read the catalog. The next step checks that a provider can write a game.
 
 ## 5. Make the garden
 
@@ -77,7 +77,7 @@ Click **World forge**, the blue crystal to the right of the skull. Paste this wi
 
 ![The World forge dialog with the garden wish filled in. Generate an arcade game · AI is the third button below the wish.](images/world-forge.png)
 
-Click **Generate an arcade game · AI**. **Build from mechanics** uses the built-in games instead. The AI can take up to a minute. Your wish and previous design may go to an external provider. Keep personal information out of them.
+Click **Generate an arcade game · AI**. **Build from mechanics** uses the built-in games instead. The AI can take up to a minute. If the first draft fails the play check, Vesper can request a second draft within that minute. Both requests may count toward provider limits. **Cancel request** stops waiting and leaves your wish in place. Your wish and previous design may go to an external provider. Keep personal information out of them.
 
 When you see the title, controls and goal, select **Begin trial**. In our test, the writer named this game *Magnetica*. Your version may differ.
 
@@ -104,11 +104,11 @@ You can also use [Google AI Studio](https://aistudio.google.com/apikey) with the
 | npm unknown or command not found | Reopen Terminal after installing Node.js. On Windows, try `npm.cmd` in place of `npm`. |
 | Cannot find package.json | Check step 3. Open the extracted folder containing that file before running npm. |
 | Missing script freellmapi | Download the current **source ZIP** above. Earlier releases predate this command. |
-| Port 3001 unreachable | Launch FreeLLMAPI on the same computer. Check that its dashboard opens. |
+| Could not reach FreeLLMAPI | Check **Keys → Unified API key → OpenAI base URL**. Vesper checks 31415 and 3001 automatically. If the URL shows a different port, for example 31416, run `npm run freellmapi -- 31416`. |
 | Key rejected or HTTP 401/403 | Copy the current **Unified API key**. If you exposed it, regenerate it in FreeLLMAPI and reconnect your apps. |
-| EADDRINUSE or port 4219 busy | Stop the previous Vesper terminal with Control-C, then start the new command. |
+| Port 4219 busy | Follow the new game address in the terminal. If you want to use a previous save, stop your old Vesper terminal with Control-C and relaunch on the original port. |
 | No AI buttons | Open the server link from step 4, then click **World forge**. The offline HTML cannot reach the router. |
-| No verified response | Look at FreeLLMAPI’s request log. A provider may be unavailable, slow or returning invalid game code. Try the short garden wish or connect a provider above. |
+| Timeout, unreadable game data or failed play check | Look at FreeLLMAPI’s request log. A provider may be unavailable, slow or returning invalid game code. Try the short garden wish or connect a provider above. |
 | HTTP 429 | Wait for quota to reset or use another provider. Repeated requests can consume more quota. |
 
 [Back to Vesper](../README.md) · [Report a problem without sharing keys](https://github.com/ivy00johns/Vesper-Worldforge/issues)

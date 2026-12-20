@@ -2,7 +2,7 @@ import {step} from '../runtime/reality.js'
 import {initial} from '../runtime/laws.js'
 const program=body=>'const s=m.state,keys=m.keys,dt=m.delta,t=m.time,shapes=m.shapes=[],put=(type,x,y,w,h,color,rot=0)=>shapes.push([type,x,y,w,h,color,rot]);m.keys=0;\n'+body
 function advance(spec,previous,keys,time){
- const m={state:previous,time,delta:1/30,keys}
+ const m={state:previous,time,delta:1/30,keys:{left:false,right:false,up:false,down:false,action:false,tap:false,x:0,y:0,...keys}}
  const next=step(program(spec.code),{w:initial(),m},'tick').m
  if(!next.shapes?.length||next.shapes.length>85)throw Error('The writer must draw 1–85 objects.')
  for(const [shape,x,y,w,h,c,r] of next.shapes)if(!['box','orb','gem','ring'].includes(shape)||![x,y,w,h,r].every(Number.isFinite)||Math.abs(x)>100||Math.abs(y)>100||w<=0||w>30||h<=0||h>30||!/^#[a-f0-9]{6}$/i.test(c))throw Error('Invalid object in generated world.')
@@ -20,13 +20,13 @@ export function invention(T,scene,cam,spec,api){
  scene.add(new T.HemisphereLight(0xffffff,0x58558b,1.95))
  const sun=new T.DirectionalLight(0xffedba,2.3);sun.position.set(-5,8,5);scene.add(sun)
  const geos={box:new T.BoxGeometry(),orb:new T.SphereGeometry(.5,16,10),gem:new T.OctahedronGeometry(.5),ring:new T.TorusGeometry(.42,.08,8,36)}
- let objs=[],s={},time=0,acc=0,click=null,pending={}
+ let objs=[],s={},frame=0,acc=0,click=null,pending={}
  return {
  patch(candidate){
  // Probe a copy first so a broken rewrite leaves this run untouched.
  let probe=structuredClone(s)
  for(let i=0;i<5;i++){
-  probe=advance(candidate,probe,{},time+i/30).state
+  probe=advance(candidate,probe,{},(frame+i)/30).state
   if(!probe||probe.won||probe.lost)throw Error('New rules would end this run immediately.')
  }
  spec.code=candidate.code
@@ -37,8 +37,8 @@ export function invention(T,scene,cam,spec,api){
  acc-=1/30
  const height=Math.max(13,18/cam.aspect)
  cam.fov=Math.atan(height/38)*360/Math.PI;cam.updateProjectionMatrix()
- const next=advance(spec,s,{...pending,tap:!!click,x:click?.x??0,y:click?.y??0},time)
- pending={};click=null;s=next.state;time+=1/30
+ const next=advance(spec,s,{...pending,tap:!!click,x:click?.x??0,y:click?.y??0},frame/30)
+ pending={};click=null;s=next.state;frame++
  for(const o of objs)o.visible=false
  next.shapes.forEach(([kind,x,y,w,h,c,r],i)=>{
  if(!objs[i]){objs[i]=new T.Mesh(geos[kind],new T.MeshStandardMaterial({roughness:.38,metalness:.24}));scene.add(objs[i])}

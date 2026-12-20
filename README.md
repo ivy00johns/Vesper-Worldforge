@@ -33,14 +33,14 @@ Win a trial to open the gate. Each new seal earns five gold and adds two seconds
 
 ## Set up live games with FreeLLMAPI
 
-Already have FreeLLMAPI running on port 3001? Download and extract the **source ZIP** above. Open a terminal in the folder containing `package.json`. Install [Node.js 22 or newer](https://nodejs.org/) if needed.
+Already have FreeLLMAPI running? Download and extract the **source ZIP** above. Open a terminal in the folder containing `package.json`. Install [Node.js 22 or newer](https://nodejs.org/) if needed.
 
 ```sh
 npm ci --omit=dev
 npm run freellmapi
 ```
 
-In FreeLLMAPI, go to **Keys → Unified API key → Copy**. Paste it into the hidden prompt and press Enter. Open [Vesper on port 4219](http://127.0.0.1:4219/), click **World forge**, describe a game and choose **Generate an arcade game · AI**. Keep the terminal open while playing.
+In FreeLLMAPI, go to **Keys → Unified API key → Copy**. Paste it into the hidden prompt and press Enter. Open the address printed after **Open Vesper at**, click **World forge**, describe a game and choose **Generate an arcade game · AI**. Keep the terminal open while playing.
 
 **[First time? See the screenshots, account instructions and troubleshooting steps.](docs/FreeLLMAPI-v60.md)**
 

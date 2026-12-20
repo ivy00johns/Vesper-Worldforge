@@ -1,10 +1,11 @@
+import { endpoint } from '../free-api.js'
 // Shortlist from live full-course probes. The catalog and cooldowns are local to this server.
 export const models=['gpt-oss-120b','gemini-2.5-flash-lite','gemini-3.1-flash-lite','gemini-3.5-flash-lite','gemini-2.5-flash','gpt-oss-20b']
 let catalog,expires=0
 export async function available(signal){
  if(catalog&&Date.now()<expires)return catalog
  try{
- const r=await fetch('http://127.0.0.1:3001/v1/models',{headers:{Authorization:'Bearer '+process.env.FREELLMAPI_KEY},signal:AbortSignal.any([signal,AbortSignal.timeout(450)])})
+ const r=await fetch(endpoint('models'),{redirect:'error',headers:{Authorization:'Bearer '+process.env.FREELLMAPI_KEY},signal:AbortSignal.any([signal,AbortSignal.timeout(450)])})
  if(r.ok){
  const {data}=await r.json()
  catalog=[...new Set([...models,process.env.VESPER_MODEL].filter(Boolean))].filter(id=>data.some(m=>m.id===id&&m.available!==false))

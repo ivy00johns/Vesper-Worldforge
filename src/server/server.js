@@ -1,9 +1,9 @@
 import {status,only} from './settings.js'
 import http from 'node:http'
 import {readFile} from 'node:fs/promises'
-const port=Number(process.env.VAULT_PORT||4219)
+let port=Number(process.env.VAULT_PORT||4219)
 
-http.createServer(async(req,res)=>{
+const server=http.createServer(async(req,res)=>{
  const send=(code,data,type='application/json')=>{res.writeHead(code,{'Content-Type':type,'Cache-Control':'no-store'}); res.end(data)}
  if(!['localhost:'+port,'127.0.0.1:'+port].includes(req.headers.host))return send(403,'{}')
  try{
@@ -43,7 +43,7 @@ http.createServer(async(req,res)=>{
   if(res.destroyed)return
   const reason=ctrl.signal.aborted?'timeout':/unavailable|ENOENT/.test(e.message)||e.cause?.code?'unavailable':'invalid'
   console.warn('Wish failed',reason)
-  return send(200,JSON.stringify({fallback:true,reason}))
+  return send(200,JSON.stringify({fallback:true,reason:e.reason||reason}))
  }
  finally{clearTimeout(timeout)}
  }
@@ -58,4 +58,15 @@ http.createServer(async(req,res)=>{
  if(!mime)throw Error()
  send(200,await readFile(path),mime)
  }catch{send(404,'{}')}
-}).listen(port,'127.0.0.1',()=>console.log('http://127.0.0.1:'+port))
+})
+server.on('error', error => {
+ if(error.code==='EADDRINUSE' && process.env.VESPER_ROUTER_SESSION==='1' && !process.env.VAULT_PORT && port<4229){
+  console.log('Port '+port+' is busy. Trying '+(++port)+'.')
+  server.listen(port,'127.0.0.1')
+  return
+ }
+ console.error('Cannot start Vesper on port '+port+' ('+error.code+'). Stop the other server or set VAULT_PORT.')
+ process.exitCode=1
+})
+server.on('listening',()=>console.log('Open Vesper at http://127.0.0.1:'+port+'/'))
+server.listen(port,'127.0.0.1')

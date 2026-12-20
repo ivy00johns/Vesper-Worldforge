@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Fixed
+
+- Guided play finds the desktop router on 31415 and the server on 3001. Vesper prints an available game address after binding.
+- Generated games now receive time based on frame count, so exact periodic events fire across live edits.
+- The forge shows elapsed time, supports cancellation and distinguishes provider, quota and validation errors.
+
 ### Added
 
 - Start a FreeLLMAPI session with `npm run freellmapi`. The launcher checks the unified key, lets the router select a provider and keeps the pasted key in memory.

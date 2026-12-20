@@ -1,3 +1,4 @@
+import { endpoint } from './free-api.js'
 import {totalmem} from 'node:os'
 import {readFileSync} from 'node:fs'
 import {parseEnv} from 'node:util'
@@ -29,7 +30,7 @@ export async function status(){
  fetch('http://127.0.0.1:11434/api/tags',{signal:AbortSignal.timeout(1500)}).then(r=>r.json()).then(x=>{
  out.ollama=true;out.local=x.models.some(m=>m.name===local&&!m.remote_host)
  }).catch(()=>{}),
- proxy&&fetch('http://127.0.0.1:3001/v1/models',{headers:{Authorization:'Bearer '+env.FREELLMAPI_KEY},signal:AbortSignal.timeout(2000)}).then(async r=>{out.connected=r.ok&&!!(await r.json()).data?.length}).catch(()=>{})
+ proxy&&fetch(endpoint('models'),{redirect:'error',headers:{Authorization:'Bearer '+env.FREELLMAPI_KEY},signal:AbortSignal.timeout(2000)}).then(async r=>{out.connected=r.ok&&!!(await r.json()).data?.length}).catch(()=>{})
  ])
  return out
 }

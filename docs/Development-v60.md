@@ -29,7 +29,7 @@ npm run doctor
 npm start
 ```
 
-With the server running, use a second terminal to read writer availability. The response contains local status flags. A configured fallback may still require sign-in.
+With the server running, substitute the printed game port in the example below and use a second terminal to read writer availability. The response contains local status flags. A configured fallback may still require sign-in.
 
 ```sh
 curl http://127.0.0.1:4219/status
@@ -45,13 +45,14 @@ Keep local settings, temporary logs and node_modules out of commits. Include the
 
 ## Writer configuration
 
-The guided **npm run freellmapi** session checks the local model catalog, then uses FreeLLMAPI's auto:fast route for up to 60 seconds per invention. It bypasses local inference and Codex for this process. The 14.5-second routing budget above applies to the multi-writer path started with **npm start**. The older **npm run setup** wizard configures that separate path.
+The guided **npm run freellmapi** session checks the local model catalog, then uses FreeLLMAPI's auto:fast route for up to 60 seconds per invention, including at most one retry after a failed draft or unavailable route. The retry uses auto:smart without requiring JSON mode so other providers can participate. Vesper still parses and validates the returned JSON. An explicit model stays pinned. It bypasses local inference and Codex for this process. The 14.5-second routing budget above applies to the multi-writer path started with **npm start**. The older **npm run setup** wizard configures that separate path.
 
 | Environment variable | Default and use |
 | --- | --- |
 | `FREELLMAPI_KEY` | The guided launcher prompts privately when unset. A value supplied by the shell skips the prompt. |
 | `VESPER_MODEL` | Optional exact model ID. Overrides auto:fast in a guided session. |
-| `VAULT_PORT` | 4219. Change the game port if another instance is running. |
+| `VAULT_PORT` | 4219. The guided launcher tries ports through 4229 if busy, unless this variable pins a port. |
+| `FREELLMAPI_PORT` | Router port on loopback. Guided launch checks 31415 and 3001, or accepts an explicit port via `npm run freellmapi -- 31416`. Other scripts default to 3001. |
 | `VESPER_LOCAL_MODE` | With npm start, local inference is skipped below 24 GiB. Set off to disable it. |
 | `VESPER_LOCAL_ONLY` | With npm start, set 1 to disable external writers. |
 | `VESPER_CODEX` | With npm start, set 1 to enable fallback through a signed-in Codex CLI. |

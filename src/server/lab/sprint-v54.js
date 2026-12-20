@@ -1,3 +1,4 @@
+import { endpoint } from '../free-api.js'
 import {writeLocal} from '../writers/local.js'
 import {codex} from '../writers/inference.js'
 const brief=`Write an original side-scrolling platformer extension. JSON ONLY:
@@ -23,7 +24,7 @@ export async function generate(data,signal,model){
  }else if(data.provider==='compact'){
  raw=await codex(message+'\n'+input,signal)
  }else{
- const r=await fetch('http://127.0.0.1:3001/v1/chat/completions',{method:'POST',headers:{Authorization:'Bearer '+process.env.FREELLMAPI_KEY,'Content-Type':'application/json','Cache-Control':'no-cache'},body:JSON.stringify({model,temperature:.25,max_tokens:1800,...(model.startsWith('gpt-oss')?{reasoning_effort:'low'}:{}),response_format:{type:'json_object'},messages:[{role:'system',content:message},{role:'user',content:input}]}),signal})
+ const r=await fetch(endpoint('chat/completions'),{method:'POST',headers:{Authorization:'Bearer '+process.env.FREELLMAPI_KEY,'Content-Type':'application/json','Cache-Control':'no-cache'},body:JSON.stringify({model,temperature:.25,max_tokens:1800,...(model.startsWith('gpt-oss')?{reasoning_effort:'low'}:{}),response_format:{type:'json_object'},messages:[{role:'system',content:message},{role:'user',content:input}]}),signal})
  const answer=r.ok?await r.json():null
  if(!r.ok){
  const retry=r.headers.get('retry-after')
