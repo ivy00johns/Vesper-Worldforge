@@ -27,9 +27,7 @@ async function chain(prompts,i){
  lineage=false
  }
  const req={text,provider:'sprint',state:s.w,memory:s.m,source:edit?prev.code:'',history:history.slice(-4),wager:{...briefing(run,run.theme,edit),previousPilot:edit?prev.pilot:undefined}}
- let success=false
  const t0=performance.now(),attempts=[]
- for(let a=0;a<1;a++){
  let p,ms
  const t=performance.now()
  try{
@@ -43,7 +41,7 @@ async function chain(prompts,i){
  const base={...s,relics:run.bag,w:{...s.w,gold:signed.bank}}
  const tape=[]
  const start=prove(p,base,tape)
- 
+
  let cursor=start,checkpoint
  for(const [t,k] of tape.entries()){
  cursor=step(p.code,cursor,'tick',{...k,relics:run.bag})
@@ -58,26 +56,24 @@ async function chain(prompts,i){
  const total=Math.round(performance.now()-t0)
  results.push({n,total,lineage,reset,provider:p.provider,frames:tape.length,evidence:start.evidence,attempts})
  reset=false
- const result={n,a,text,ms,total,attempts,req,p,title:p.title,frames:tape.length,evidence:start.evidence,pre:s.m,installed:start.m,checkpoint:checkpoint?.m,deal:d,gold:paid.state.gold,bag:paid.run.bag,tape}
+ const result={n,text,ms,total,attempts,req,p,title:p.title,frames:tape.length,evidence:start.evidence,pre:s.m,installed:start.m,checkpoint:checkpoint?.m,deal:d,gold:paid.state.gold,bag:paid.run.bag,tape}
  put(n,result)
- console.log('PASS',n,a,p.title,p.provider,p.fallback||'-',ms,total,start.evidence?.frame)
+ console.log('PASS',n,p.title,p.provider,p.fallback||'-',ms,total,start.evidence?.frame)
  history.push({text,reply:p.reply})
  if(!edit){fallback=paid;run=signed;s=checkpoint;prev=p}
  else{run=advance(paid.run);state=paid.state}
- success=true;break
  }catch(e){
  const error=e.message.slice(0,900)
  console.log('FAIL',n,ms,p?.routes?.map(x=>x.id+' '+String(x.outcome).slice(0,20)),error.slice(0,60))
- put(n+'-error-'+a,{req,p,error,ms})
+ put(n+'-error',{req,p,error,ms})
  attempts.push({provider:p?.provider,ms,error})
- req.failure={error,code:p?.code,pilot:p?.pilot,deal:p?.deal,test:p?.test}
- }
- }
- if(!success){
  results.push({n,total:Math.round(performance.now()-t0),lineage,reset,attempts})
  if(fixtures)reset=true
  else if(edit){run=advance(fallback.run);state=fallback.state;lineage=false}
- else throw Error('Chain requires repair at '+n)
+ else {
+  for(let k=j+1;k<prompts.length;k++)results.push({n:i*4+k+1,blockedBy:n})
+  break
+ }
  }
  }
 }

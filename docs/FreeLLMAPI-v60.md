@@ -79,7 +79,7 @@ Click **World forge**, the blue crystal to the right of the skull. Paste this wi
 
 ![The World forge dialog with the garden wish filled in. Generate an arcade game · AI is the third button below the wish.](images/world-forge.png)
 
-Click **Generate an arcade game · AI**. **Build from mechanics** uses the built-in games instead. The AI can take up to a minute. If the first draft fails the play check, Vesper can request a second draft within that minute. Both requests may count toward provider limits. **Cancel request** stops waiting and leaves your wish in place. Your wish and previous design may go to an external provider. Some [keyless providers](https://github.com/tashfeenahmed/freellmapi/blob/main/docs/en/providers/01-supported-platforms.md) log prompts and responses. Keep personal information out of them.
+Click **Generate an arcade game · AI**. **Build from mechanics** uses the built-in games instead. The AI can take up to a minute. Vesper selects models from your connected router. It can try up to six routes and run two at once. Each attempt can count toward provider limits, even if another model finishes first. If you want to use just one model, see [writer configuration](Development-v60.md#writer-configuration). **Cancel request** stops waiting and leaves your wish in place. Your wish and previous design may go to an external provider. Some [keyless providers](https://github.com/tashfeenahmed/freellmapi/blob/main/docs/en/providers/01-supported-platforms.md) log prompts and responses. Keep personal information out of them.
 
 When you see the title, controls and goal, select **Begin trial**. In our test, the writer named this game *Magnetica*. Your version may differ.
 

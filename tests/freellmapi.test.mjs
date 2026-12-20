@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {examples} from '../src/games/examples.js'
 
-test('guided sessions delegate model selection to the router', async t => {
+test('guided sessions reject an invalid draft, rotate and honor an explicit pin', async t => {
   Object.assign(process.env, {
     VESPER_ROUTER_SESSION:'1', VESPER_MODEL:'', VESPER_LOCAL_MODE:'off',
     VESPER_LOCAL_ONLY:'0', VESPER_CODEX:'0', FREELLMAPI_KEY:'test'
@@ -11,15 +11,17 @@ test('guided sessions delegate model selection to the router', async t => {
   const models = []
   const proposal = examples.find(game => game.kind === 'custom')
   t.mock.method(globalThis, 'fetch', async (url, options) => {
+    if(url.endsWith('/models'))return Response.json({data:[{id:'first'},{id:'next'}]})
     assert.equal(url, 'http://127.0.0.1:3001/v1/chat/completions')
     models.push(JSON.parse(options.body).model)
+    if(models.length===1)return Response.json({choices:[{message:{content:'{}'}}]})
     return Response.json({model:'selected-by-router',choices:[{message:{content:JSON.stringify(proposal)}}]})
   })
   const wish = () => invent({text:'Build an arcade game'}, new AbortController().signal)
   assert.equal((await wish()).writer, 'selected-by-router')
   process.env.VESPER_MODEL = 'explicit-choice'
   await wish()
-  assert.deepEqual(models, ['auto:fast','explicit-choice'])
+  assert.deepEqual(models, ['first','auto:fast','explicit-choice'])
 })
 
 test('invalid drafts get one repair attempt and pinned model quota stops immediately', async t=>{

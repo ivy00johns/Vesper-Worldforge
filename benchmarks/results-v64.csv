@@ -1,0 +1,61 @@
+run,number,input,prompt,outcome,model,total_ms,under_5s,winning_frames,relic_difference_frame,routes_attempted,space_changes_motion,down_changes_motion
+desktop,1,chain,Run across the spines of sleeping space whales. Space makes a whale exhale a geyser that shoots me upward. Show the breath.,failed,,20068,False,,,2,,
+desktop,2,prior checkpoint,"Let me bottle one gust with Down while airborne, then spend it for a horizontal burst with Space. Keep unbottled geysers. Raise the prize to 11 gold.",failed,,20071,False,,,6,,
+desktop,3,prior checkpoint,New game in a cathedral made of hourglasses. Sand streams push me back. My relic lets me reverse a stream with Space. Show the flow reversing.,failed,,1749,False,,,6,,
+desktop,4,prior checkpoint,Add a time debt. Each reversal borrows speed for a second then slows me until I land. Show the debt draining. Keep the relic.,failed,,1231,False,,,6,,
+desktop,5,chain,"I am a postage stamp escaping a tornado of love letters. Space folds me into a glider, release to drop. Let me land on envelopes.",failed,,20056,False,,,2,,
+desktop,6,prior checkpoint,"Give me a rubber stamp. Down in the air prints a temporary ledge below me once per jump. Let it visibly fade, preserve gliding and pay 9 gold.",failed,,20062,False,,,5,,
+desktop,7,prior checkpoint,In a volcano full of singing teacups my last relic should turn a jump into a corkscrew launched from a cup. Show a spiral of steam.,failed,,1895,False,,,6,,
+desktop,8,prior checkpoint,"Mid-flight, let Down shatter the nearest cup into a spring of shards, bouncing me upward. Keep my corkscrew.",failed,,1062,False,,,6,,
+desktop,9,chain,Build a neon rail yard inside a Klein bottle. Holding Space magnetizes me to an overhead rail and releasing it drops me. I can run on the ceiling.,failed,,20046,False,,,6,,
+desktop,10,prior checkpoint,Give me a polarity kick with Down that fires me diagonally off a rail. Keep the magnetic run. Show a repulsion flash.,failed,,1343,False,,,6,,
+desktop,11,prior checkpoint,Make a new course of giant pinball flippers in an icy greenhouse. My last relic should slingshot me forward on Space with an aurora trail.,failed,,20040,False,,,6,,
+desktop,12,prior checkpoint,"Let me trade horizontal momentum for height by tapping Down in the air. The faster I go, the higher I vault. Keep the relic. Pay 12.",failed,,20013,False,,,3,,
+desktop,13,chain,A library on the back of a galloping centipede. Space tears a page from my book and makes a paper trampoline under me. Draw the paper spring.,failed,,20052,False,,,6,,
+desktop,14,prior checkpoint,Now let me crumple that page with Down to dive like a meteor and rebound much higher on impact. Keep the page power.,failed,,1457,False,,,6,,
+desktop,15,prior checkpoint,A new game inside a fractured mirror. My relic lets me swap with a floating reflection ahead on Space to cross voids. Draw both bodies.,failed,,15175,False,,,6,,
+desktop,16,prior checkpoint,Change the deal. Each swap leaves a solid glass afterimage for two seconds. Make it crack before fading. Pay 10 gold.,failed,,20025,False,,,2,,
+desktop,17,chain,Platform across floating jellyfish at a deep sea masquerade. Space tethers me with a visible elastic cord to the next jellyfish and pulls me toward it.,failed,,20036,False,,,4,,
+desktop,18,prior checkpoint,Down should cut the tether and fire me upward like a snapped rubber band. Keep the cord visible while attached. Raise the reward to 12.,failed,,20039,False,,,6,,
+desktop,19,prior checkpoint,"A new game fleeing a giant mechanical sunrise. With my relic, jump then hold Space to surf a ray of light upward. Show the moving sun.",failed,,2087,False,,,6,,
+desktop,20,prior checkpoint,Give me an eclipse on Down. For two seconds the sun goes dark and I can walk across gaps on solid shadow. Preserve ray surfing afterward.,failed,,1418,False,,,6,,
+configured,1,chain,Run across the spines of sleeping space whales. Space makes a whale exhale a geyser that shoots me upward. Show the breath.,replay passed,gemini-3.1-flash-lite,6957,False,213,,2,,
+configured,2,chain,"Let me bottle one gust with Down while airborne, then spend it for a horizontal burst with Space. Keep unbottled geysers. Raise the prize to 11 gold.",replay passed,gemini-3.8-flash,3850,True,177,,2,,
+configured,3,chain,New game in a cathedral made of hourglasses. Sand streams push me back. My relic lets me reverse a stream with Space. Show the flow reversing.,replay passed,gemini-3.5-flash,5197,False,188,61,2,,
+configured,4,chain,Add a time debt. Each reversal borrows speed for a second then slows me until I land. Show the debt draining. Keep the relic.,replay passed,gemini-3.8-flash,4568,True,158,52,2,,
+configured,5,chain,"I am a postage stamp escaping a tornado of love letters. Space folds me into a glider, release to drop. Let me land on envelopes.",replay passed,gemini-flash-lite-latest,8150,False,217,,4,,
+configured,6,chain,"Give me a rubber stamp. Down in the air prints a temporary ledge below me once per jump. Let it visibly fade, preserve gliding and pay 9 gold.",replay passed,gemini-3.6-flash,4006,True,208,,2,,
+configured,7,chain,In a volcano full of singing teacups my last relic should turn a jump into a corkscrew launched from a cup. Show a spiral of steam.,failed,,20007,False,,,6,,
+configured,8,prior checkpoint,"Mid-flight, let Down shatter the nearest cup into a spring of shards, bouncing me upward. Keep my corkscrew.",replay passed,gemini-3.8-flash,6678,False,215,13,2,,
+configured,9,chain,Build a neon rail yard inside a Klein bottle. Holding Space magnetizes me to an overhead rail and releasing it drops me. I can run on the ceiling.,failed,,16600,False,,,6,,
+configured,10,prior checkpoint,Give me a polarity kick with Down that fires me diagonally off a rail. Keep the magnetic run. Show a repulsion flash.,failed,,20073,False,,,6,,
+configured,11,prior checkpoint,Make a new course of giant pinball flippers in an icy greenhouse. My last relic should slingshot me forward on Space with an aurora trail.,failed,,20062,False,,,6,,
+configured,12,prior checkpoint,"Let me trade horizontal momentum for height by tapping Down in the air. The faster I go, the higher I vault. Keep the relic. Pay 12.",failed,,20089,False,,,6,,
+configured,13,chain,A library on the back of a galloping centipede. Space tears a page from my book and makes a paper trampoline under me. Draw the paper spring.,replay passed,openai/gpt-oss-120b,13692,False,208,,5,,
+configured,14,chain,Now let me crumple that page with Down to dive like a meteor and rebound much higher on impact. Keep the page power.,replay passed,command-a-03-2025,4818,True,199,,6,,
+configured,15,chain,A new game inside a fractured mirror. My relic lets me swap with a floating reflection ahead on Space to cross voids. Draw both bodies.,failed,,20004,False,,,6,,
+configured,16,prior checkpoint,Change the deal. Each swap leaves a solid glass afterimage for two seconds. Make it crack before fading. Pay 10 gold.,failed,,20007,False,,,6,,
+configured,17,chain,Platform across floating jellyfish at a deep sea masquerade. Space tethers me with a visible elastic cord to the next jellyfish and pulls me toward it.,replay passed,openai/gpt-oss-120b,4734,True,216,,3,,
+configured,18,chain,Down should cut the tether and fire me upward like a snapped rubber band. Keep the cord visible while attached. Raise the reward to 12.,replay passed,gemini-3.5-flash-lite,2270,True,206,,2,,
+configured,19,chain,"A new game fleeing a giant mechanical sunrise. With my relic, jump then hold Space to surf a ray of light upward. Show the moving sun.",replay passed,gemini-3.7-flash,15719,False,215,36,6,,
+configured,20,chain,Give me an eclipse on Down. For two seconds the sun goes dark and I can walk across gaps on solid shadow. Preserve ray surfing afterward.,replay passed,gemini-3.5-flash-lite,11260,False,206,27,4,,
+revised,1,chain,Run across the spines of sleeping space whales. Space makes a whale exhale a geyser that shoots me upward. Show the breath.,replay passed,gemini-3.5-flash-lite,9472,False,219,,3,False,False
+revised,2,chain,"Let me bottle one gust with Down while airborne, then spend it for a horizontal burst with Space. Keep unbottled geysers. Raise the prize to 11 gold.",replay passed,gemini-3.5-flash-lite,2601,True,210,,2,True,True
+revised,3,chain,New game in a cathedral made of hourglasses. Sand streams push me back. My relic lets me reverse a stream with Space. Show the flow reversing.,failed,,16098,False,,,6,,
+revised,4,prior checkpoint,Add a time debt. Each reversal borrows speed for a second then slows me until I land. Show the debt draining. Keep the relic.,replay passed,gemini-flash-latest,4466,True,226,25,3,True,True
+revised,5,chain,"I am a postage stamp escaping a tornado of love letters. Space folds me into a glider, release to drop. Let me land on envelopes.",replay passed,gemini-3.6-flash,3885,True,127,,2,True,False
+revised,6,chain,"Give me a rubber stamp. Down in the air prints a temporary ledge below me once per jump. Let it visibly fade, preserve gliding and pay 9 gold.",failed,,20021,False,,,6,,
+revised,7,prior checkpoint,In a volcano full of singing teacups my last relic should turn a jump into a corkscrew launched from a cup. Show a spiral of steam.,replay passed,gemini-flash-latest,9710,False,219,41,3,True,True
+revised,8,resumed chain,"Mid-flight, let Down shatter the nearest cup into a spring of shards, bouncing me upward. Keep my corkscrew.",failed,,20017,False,,,6,,
+revised,9,chain,Build a neon rail yard inside a Klein bottle. Holding Space magnetizes me to an overhead rail and releasing it drops me. I can run on the ceiling.,replay passed,gemini-3.6-flash,4991,True,209,,2,True,False
+revised,10,chain,Give me a polarity kick with Down that fires me diagonally off a rail. Keep the magnetic run. Show a repulsion flash.,replay passed,gemini-3.6-flash,3034,True,198,,2,True,True
+revised,11,chain,Make a new course of giant pinball flippers in an icy greenhouse. My last relic should slingshot me forward on Space with an aurora trail.,replay passed,gemini-flash-latest,5541,False,279,38,3,True,False
+revised,12,chain,"Let me trade horizontal momentum for height by tapping Down in the air. The faster I go, the higher I vault. Keep the relic. Pay 12.",replay passed,qwen/qwen3.8-27b,2763,True,287,22,3,True,True
+revised,13,chain,A library on the back of a galloping centipede. Space tears a page from my book and makes a paper trampoline under me. Draw the paper spring.,replay passed,gemini-flash-latest,8399,False,221,,3,True,False
+revised,14,chain,Now let me crumple that page with Down to dive like a meteor and rebound much higher on impact. Keep the page power.,replay passed,gemini-flash-latest,5955,False,212,,2,True,True
+revised,15,chain,A new game inside a fractured mirror. My relic lets me swap with a floating reflection ahead on Space to cross voids. Draw both bodies.,replay passed,gemini-flash-latest,6690,False,202,21,2,True,False
+revised,16,chain,Change the deal. Each swap leaves a solid glass afterimage for two seconds. Make it crack before fading. Pay 10 gold.,replay passed,gemini-flash-latest,12978,False,175,12,3,True,False
+revised,17,chain,Platform across floating jellyfish at a deep sea masquerade. Space tethers me with a visible elastic cord to the next jellyfish and pulls me toward it.,replay passed,gemini-flash-latest,7678,False,197,,3,True,False
+revised,18,chain,Down should cut the tether and fire me upward like a snapped rubber band. Keep the cord visible while attached. Raise the reward to 12.,replay passed,gemini-flash-latest,7255,False,188,,3,True,True
+revised,19,chain,"A new game fleeing a giant mechanical sunrise. With my relic, jump then hold Space to surf a ray of light upward. Show the moving sun.",replay passed,gemini-flash-latest,6581,False,213,26,2,True,False
+revised,20,chain,Give me an eclipse on Down. For two seconds the sun goes dark and I can walk across gaps on solid shadow. Preserve ray surfing afterward.,replay passed,gemini-3.6-flash,16806,False,204,17,4,True,False

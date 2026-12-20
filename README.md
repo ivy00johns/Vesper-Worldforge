@@ -66,6 +66,7 @@ See [architecture, environment variables and local endpoints](docs/Development-v
 ## Known issues
 
 - The offline file cannot contact a writer. Open the server link to see AI buttons.
+- Vesper tries available FreeLLMAPI routes and favors models that returned playable drafts quickly. It may send the same request to multiple providers. [See the 20-prompt results and limitations](benchmarks/README.md).
 - A router can list models even when a provider is over quota. A generated game may fail validation or be impossible to finish. Save your favorite design through **Edit blueprint → Export JSON** before experimenting.
 - External providers can receive wishes and prior game code. Keep private information out of wishes and issue reports.
 
