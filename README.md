@@ -50,6 +50,14 @@ In FreeLLMAPI, go to **Keys → Unified API key → Copy**. Paste it into the hi
 
 In a generated arcade game, open **Rewrite** and ask for a change such as “Give me a dash after every gravity flip. Keep my score.” Generate the replacement, read the proposal and select **Apply to current run** when available. If you prefer the old rules, keep the current run. New sculpture puzzles and conversions from built-in games start fresh.
 
+### Try a platformer with mechanic checks
+
+Start the FreeLLMAPI session above. Append `?platformer=1` to the game address, for example [the platformer lab on port 4219](http://127.0.0.1:4219/?platformer=1). Use the port printed in your terminal.
+
+Describe your course, select **Write a platformer**, then **Use configured backup**. Vesper asks for a game and a separate test plan. The proposal lists the physical effects observed during simulated play. A failed draft can go back to a writer for repair. This may take multiple requests and consume extra provider quota.
+
+Try an edit while moving. Keep an eye on which keys the proposal tested. A winning replay can still miss part of a wish. [See the benchmark and limitations](benchmarks/README.md).
+
 ## Development
 
 The client renders Three.js scenes. A Node.js server sends wishes to the writer. QuickJS runs generated rules in a bounded environment. Blender was used to make the gate. Players need no 3D tools.

@@ -1,11 +1,16 @@
 import {proxy,backup,grace,local,only,skipLocal} from '../settings.js'
+import {createHash} from 'node:crypto'
 import {fork} from 'node:child_process'
 import {forge as standard} from './forge-v34.js'
 import {generate} from './sprint-v54.js'
 import {checkDeal} from '../../lab/wager-v31.js'
 import {router,available} from '../writers/router.js'
-const route=router()
-function validate(p,req,signal){
+import {contract} from './contract.js'
+const route=router(),designTests=router()
+// A retry of the same failed wish must pass the same tests. No game state or
+// model answer is restored. Only the last test specification is reused.
+let retryPlan
+function validate(p,req,signal,plan){
  const w=req.wager
  const deal=checkDeal(p,w,req.state.gold,w.change)
  const base={m:req.memory,w:{...req.state,gold:req.state.gold-deal.cost},relics:w.bag}
@@ -22,10 +27,14 @@ function validate(p,req,signal){
  if(error)reject(error);else resolve(p)
  }
  signal.addEventListener('abort',abort,{once:true})
- worker.once('message',reply=>{if(!done&&reply.pilot)p.pilot=reply.pilot;end(reply.error?Error(reply.error):null)})
+ worker.once('message',reply=>{if(!done&&reply.pilot){
+ p.pilot=reply.pilot
+ if(plan)p.mechanics={...plan,proof:reply.proof}
+ }
+ end(reply.error?Error(reply.error):null)})
  worker.once('error',end)
  worker.once('exit',()=>end(Error('Validator exited')))
- worker.send({p,base})
+ worker.send({p,base,plan,previous:w.change?req.source:undefined})
  })
 }
 let occupied=false
@@ -40,10 +49,23 @@ export async function forge(req,signal){
  }
  const routes=[],started=Date.now(),cancel=new AbortController()
  const scope=AbortSignal.any([signal,cancel.signal])
+ let assessment,repair
  async function draft(id,s){
- const p=await generate(req,s,id)
- if(p.code.length>14000||p.pilot.length>1800)throw Error('Oversize')
- return validate(p,req,s)
+ const remote=id!=='ollama'
+ const input=remote&&repair?{...req,failure:repair}:req
+ const p=await generate(input,s,id)
+ const plan=remote?await assessment:null
+ s.throwIfAborted()
+ if(remote&&!plan)throw Error('No independent tests')
+ try{
+  if(p.code.length>14000||p.pilot.length>1800)throw Error('Oversize')
+  const result=await validate(p,req,s,plan)
+  result.repairAttempt=!!input.failure
+  return result
+ }catch(e){
+  if(remote&&!s.aborted)repair={error:e.message.slice(0,170)+' Required physical comparisons: '+JSON.stringify(plan.tests),code:p.code}
+  throw e
+ }
  }
  async function onDevice(){
  const entry={id:local,at:0}
@@ -71,16 +93,26 @@ export async function forge(req,signal){
  async function fallback(){
  if(proxy){
  const ids=await available(scope)
- const {winner,log}=await route(ids,draft,scope,20000)
+ const key=createHash('sha256').update(JSON.stringify([req.text,req.wager,req.source,req.memory])).digest('hex')
+ let testLog=[]
+ const stop=new AbortController(),attempt=AbortSignal.any([scope,stop.signal])
+ assessment=retryPlan?.key===key&&retryPlan.expires>Date.now()?Promise.resolve(retryPlan.plan):
+  designTests(ids,(id,s)=>contract(req,id,s),scope,12000).then(({winner,log})=>{testLog=log;return winner},()=>null)
+ assessment.then(plan=>{if(!plan)stop.abort()})
+ const {winner,log}=await route(ids,draft,attempt,24000).catch(e=>{
+  if(!stop.signal.aborted)throw e
+  return {log:testLog.length?testLog.map(entry=>({...entry,stage:'tests'})):[{id:'tests',outcome:'No independent tests'}]}
+ })
  routes.push(...log)
- if(winner)return winner
+ if(winner){retryPlan=undefined;return winner}
+ const plan=await assessment
+ if(plan)retryPlan={key,plan,expires:Date.now()+120000}
  }
  if(!backup)throw Error('No proxy draft')
  const p=await generate({...req,provider:'compact'},scope)
- if(req.wager.bag.length){
- try{await validate(p,req,AbortSignal.any([scope,AbortSignal.timeout(3800)]))}
- catch{scope.throwIfAborted()}
- }
+ const plan=await assessment
+ if(assessment&&!plan)throw Error('No independent tests')
+ await validate(p,req,scope,plan)
  return {...p,fallback:'Codex after local and proxy'}
  }
  const winner=await Promise.any([first.then(p=>{if(!p)throw Error('No local draft');return p}),fallback()])

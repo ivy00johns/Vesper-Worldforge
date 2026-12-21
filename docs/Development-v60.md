@@ -45,11 +45,11 @@ Keep local settings, temporary logs and node_modules out of commits. Include the
 
 ## Writer configuration
 
-The guided **npm run freellmapi** session bypasses local inference and Codex. World Forge allows up to 60 seconds for an invention. The lab platformer allows 20 seconds for a FreeLLMAPI proposal. A five-second response is a performance goal.
+The guided **npm run freellmapi** session bypasses local inference and Codex. World Forge allows up to 60 seconds for an invention. The lab platformer allows 24 seconds per FreeLLMAPI proposal after catalog discovery, including a parallel test-design request with a 12-second budget. A five-second response is a performance goal.
 
 Vesper reads the catalog from the connected FreeLLMAPI instance. It skips unavailable and exhausted entries, checks support for structured output, and ranks routes by how long they took to return a validated draft. Arcade and platformer measurements are separate and reset on server restart. A new model gets a chance to compete as you play. The proxy's automatic routes are also eligible.
 
-After 180 ms a second route can start. Rejections free a slot immediately. A stalled challenger can be replaced after eight seconds. At most six routes are tried per proposal, with two in flight. A rate limit puts the route on cooldown. The first draft to pass the applicable checks wins. Other requests are canceled locally, though providers can still count usage. World Forge checks the script or puzzle. The platformer also requires a winning input replay and checks whether an equipped relic affects movement.
+After 180 ms a second route can start. Rejections free a slot immediately. A stalled challenger can be replaced after eight seconds. Each routing task can try up to six routes with two in flight. A live platformer proposal can run two tasks at once, one for test design and one for generation. Both consume quota. A rate limit puts the route on cooldown. The first draft to pass the applicable checks wins. Other requests are canceled locally, though providers can still count usage. World Forge checks the script or puzzle. The platformer also requires a winning input replay and checks whether an equipped relic affects movement.
 
 | Environment variable | Default and use |
 | --- | --- |
@@ -72,9 +72,17 @@ The game binds to loopback. The browser reads **GET /status** for writer availab
 The [20-prompt report](../benchmarks/README.md) covers the real-time platformer. Each run spends provider quota. Start the game with `npm run freellmapi` and leave it running. In a second terminal in the repository, use the port printed at launch. For example, if the game is on port 4219, run the following on macOS or Linux.
 
 ```sh
-VAULT_PORT=4219 node benchmarks/adaptive-v64.mjs
+VAULT_PORT=4219 node benchmarks/live-v65.mjs
 ```
 
-On Windows PowerShell, set `$env:VAULT_PORT = "4219"` and then run `node benchmarks/adaptive-v64.mjs`. The first output line gives the directory for this run. To compare movement with and without each control, supply that directory to `node benchmarks/controls-v64.mjs` as its only argument. This second check runs offline.
+On Windows PowerShell, set `$env:VAULT_PORT = "4219"` and then run `node benchmarks/live-v65.mjs`. The first output line gives the directory for this run. To compare movement with and without each control, supply that directory to `node benchmarks/controls-v64.mjs` as its only argument. This second check runs offline.
 
-The adaptive benchmark uses five independent chains. A failed base game blocks dependent prompts by default. A failed edit lets the next round use the original win. For diagnostic reruns only, `VESPER_INPUTS` may point to a prior complete run containing numbered JSON files. When a prerequisite fails, the runner reads the next matching request's starting state and previous game. It still requires a new response. The report marks these restarts and their descendants. Review the local artifacts before sharing them because they include prompts, generated code and game state.
+The live benchmark uses five independent chains, each with two courses and two edits. It refuses `VESPER_INPUTS` and never reads saved trials. It plays to a moving position in the current game, asks for a change, and checks the signed deal, pilot, current position, gold and relics. It allows up to five live requests per prompt with retries on missing proposals. A failed base course blocks dependent prompts. A rejected edit leaves the original course playable. Timing includes all attempts and an independent replay through settlement. A transient VM timeout on the independent replay gets one retry from the identical tick. Review artifacts before sharing them because they include prompts, generated code and game state.
+
+### What a mechanic check proves
+
+In the FreeLLMAPI platformer, a separate request reads the wish, prior theme for edits, and equipped relic. It proposes bounded comparisons without seeing the candidate code. The server uses only supported control and effect names. The model cannot supply executable assertions. A missing or invalid plan cannot award a pass.
+
+A worker simulates input sequences in the bounded game VM. For each comparison it suppresses one input, removes equipment, or runs the previous program from the same live state. It records the scenario, frame, and values of x, y, horizontal velocity, vertical velocity and solid count on each side. An edit must also change movement or solid count versus the previous program. When the designer links a button to equipment, the worker also tests both button states without the relic. It rejects a button whose effect stays the same. A rejected draft can supply feedback to the next writer. Repeating the last failed request within two minutes reuses its test specification. This stores no playable game.
+
+A win, a physics comparison and a faithful interpretation are different checks. The comparisons cover a limited range of motion and collision effects. They do not verify the artwork, every control, exact durations, the full meaning of the wish or whether a player will enjoy it. The proposal shows which comparisons actually ran. The offline recordings, World Forge arcade writer and local-only path do not use this independent designer.

@@ -2,9 +2,9 @@ import {optionsFor} from '../writers/router.js'
 import { endpoint } from '../free-api.js'
 import {writeLocal} from '../writers/local.js'
 import {codex} from '../writers/inference.js'
-const brief=`Write an original side-scrolling platformer extension. Return one compact JSON object, no analysis. Minify JS without removing art or powers. Use these exact fields:
+const brief=`Write an original side-scrolling platformer extension. Return one compact JSON object, no analysis. Minify JS without removing art or powers. Honor the exact requested controls, triggers, durations and prize. Make each requested input measurably change physics. Do not substitute automatic behavior. Ensure visible cause and effect. Use these exact fields:
 {title,goal (controls in <120 chars),reply (one witty sentence),relic (new prize name under 28 chars),prize (3..12 gold),cost (integer),effect (brief active ability),colors:[sky,haze,edge,accent] four contrasting #rrggbb strings,ledges:[[left,y,width],...],update,paint,pilot}.
-Design 5-6 wide floating ledges starting [0,200,130]. Gaps 30..50, widths 115..150, y from 135..215 changing by 10..35. Reach last center. Engine ALREADY implements gravity, jumps, collision, art, avatar, controls and camera.
+Design 5-6 wide floating ledges starting [0,200,130]. Gaps 25..42, widths 125..150, y from 150..215 changing by 10..22. Reach last center. Engine ALREADY implements gravity, jumps, collision, art, avatar, controls and camera.
 Write these 3 independent JS BODY strings, no wrapper, no comments:
 update runs before movement each tick 30fps. Implement ONLY the novel power, succinctly. Engine sets m.vx to +/-4 or 0 before your code, sets m.vy=-10 on grounded Up. Then your code runs. Then engine adds .7 gravity and applies velocity and collision. m.x,m.y feet, y down, m.g grounded, m.t tick, k.action Space held, k.up/down/right/left, press.action/press.down rising edges. L resets each frame. For persistent collision surfaces store [x,y,width] triples in m.solids, updated or removed by your logic. The engine collides with and draws them each tick. No browser APIs or timers. Use tick countdowns only. Show both passive and activated behavior. Store extra finite numbers or booleans on m, initialize with ??=. Never integrate position yourself except special powers. RELIC_RULE
 paint runs even BEFORE update with m,k,L. Guard uninitialized state. Only m persists between functions. Draw detailed thematic objects hanging from EACH platform with L.forEach(([x,y,w],i)=>{...}) plus visible power effects. rect(x,y,w,h,color) dot(x,y,r,color) in world coords. Use 7-10 shapes per platform with at most 84 visible shapes total and six-digit hex strings or color variables sky,haze,edge,accent. No random or external APIs.
@@ -16,9 +16,14 @@ export async function generate(data,signal,model){
  const prior=w.previousOffer?.code
  const design=prior?.startsWith('// design ')?JSON.parse(prior.split('\n')[0].slice(10)):old
  const payload={wish:text,round:w.round,carried:w.bag.at(-1),balance:state.gold,edit:w.change,design,memory,error:failure?.error,failed:failure?.code?.startsWith('// design ')?JSON.parse(failure.code.split('\n')[0].slice(10)):undefined}
- const rules=w.bag.length?'has is a read-only boolean for your equipped item. Gate the carried item power using if(has) and exercise it in pilot.':'All powers must work from the beginning. There is NO item system in this level. Do not use has, m.has or any unlock checks.'
+ if(payload.failed){
+  const {update,paint,pilot}=payload.failed
+  payload.failed={update,paint,pilot}
+  payload.repair='Repair the failed behavior. Keep working features. Return a fresh proposal against design, never append to failed.'
+ }
+ const rules=w.bag.length?'has is a read-only boolean for your equipped item. Gate the requested item ability itself using if(has) and exercise it in pilot. A different bonus on an unrelated key will fail.':'All powers must work from the beginning. There is NO item system in this level. Do not use has, m.has or any unlock checks.'
  const message=(w.change?brief:brief.split('EDIT protocol:')[0]).replace('RELIC_RULE',rules)
- const input=JSON.stringify({...payload,pricing:w.change?'Additional cost 0. Keep existing deal unless changed.':w.round===1?'Free entry':'Ask a positive stake within balance',important:'Write ONLY the extra ability. Avoid ordinary movement or jump in update. '+rules,request:crypto.randomUUID()})
+ const input=JSON.stringify({...payload,pricing:w.change?'Additional cost 0. Keep existing deal unless changed.':w.round===1?'Free entry':'cost must be an integer between 1 and balance. Give a new prize relic distinct from carried',important:'Write ONLY the extra ability. Avoid ordinary movement or jump in update. '+rules,request:crypto.randomUUID()})
  let raw,usage,served
  if(model==='ollama'){
  ;({raw,usage,served}=await writeLocal(message,input,signal))

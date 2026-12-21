@@ -110,6 +110,13 @@ function terms(p,d,candidate,balance,edit){
  row(d.goal)
  if(candidate.realtime&&!candidate.recorded)row(p.provider+' · Ready in '+(p.latency/1000).toFixed(2)+' s').className='muteline'
  if(candidate.realtime)row('The test player reached the goal in '+(p.provenFrames/30).toFixed(1)+' seconds.').className='muteline'
+ if(p.mechanics?.proof?.length){
+  const labels={action:'Space',down:'Down',up:'Up',previous:'previous version',relic:'relic'}
+  row(p.repairAttempt?'Mechanics checked after repair':'Mechanics checked').className='gold'
+  for(const check of p.mechanics.proof){
+   row(labels[check.control]+' · '+check.effect+' · observed on frame '+check.frame).className='muteline'
+  }
+ }
  row(costLine(d)).className='price'
  row('Purse after signing · '+(balance-d.cost)+' gold'+(edit?' · Existing stakes stay paid.':'')).className='muteline'
  if(candidate.bag.length)row('Carrying · '+candidate.bag.join(' · '))
