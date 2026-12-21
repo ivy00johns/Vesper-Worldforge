@@ -1,6 +1,28 @@
 # FreeLLMAPI platformer benchmark
 
-**The five-second target remains open.** The final run passed 17 of 20 winning replays. Six passed in under five seconds, including one that needed a prior starting state. The median among the 17 successes was 6.581 seconds. One game passed without honoring its requested key.
+## Live mechanic checks in v65
+
+**The five-second target remains open.** The initial fresh run verified 15 of 20 prompts. Two finished in under five seconds and the median among passes was 12.519 seconds. Two prompts failed and three were blocked by a failed prerequisite. All 20 reached generation across sessions. A later equipment audit also exposed a false positive on prompt 3.
+
+[Results by prompt and session](results-v65.csv) · [Run the live benchmark](../docs/Development-v60.md#measuring-automatic-routing) · [How comparisons work](../docs/Development-v60.md#what-a-mechanic-check-proves)
+
+Each chain began with an empty game, using FreeLLMAPI on an existing configured Docker installation. No saved game, cached platformer or historical checkpoint supplied a solution or a starting position. The benchmark advanced through play before asking for each edit. Standalone reruns began at the first wish of a chain. Do not add their passes to the initial score.
+
+- **Initial run** used a clean production install of the working build. The first course and the pinball game passed after a writer received failure feedback. The cup-shattering edit and the library course failed. Without a library course, prompts 14–16 could not run.
+- **First rerun** used a fresh public download of c9c7b86, including the later linked-equipment check. The library chain passed all four prompts. The test designer chose surface creation for the base game. The edit separately proved a dive and rebound in 3.413 seconds. The earlier attempt had required a rebound on the base game. Different interpretations can change the result.
+- **Second rerun** started the stamp chain from scratch on the public build. Its first course failed after five live proposals. The remaining three prompts were blocked. Provider timeouts, invalid designs and a missing hover effect appeared in the logs.
+
+The timer includes retries, routing, server validation, independent playback and payout checks. Browser rendering is excluded. A pass means a pilot won, the selected comparisons passed and the run settled correctly. Some prompts have more requirements than the test designer selects. These are automated test results, not a manual quality score.
+
+### Additional checks
+
+- **3** passed the initial movement checks because the relic granted an unrelated bonus. Removing it did not change the requested Space ability. The subsequent four-way comparison rejected that generated game. The new check runs when the designer links equipment to a control. It passed the generated games from 11 and 19 when tested against Space.
+- **9–10** maintained a height of 80 while moving horizontally. Releasing Space let the player fall. The negotiated kick changed the player's horizontal speed from 4 to 11 and added downward velocity.
+- **20** supported the player at x=150 over a gap for the remainder of a 60-frame eclipse. At frame 61 the temporary surfaces disappeared and the player began to fall. A separate walking test found that the next raised platform still required a jump.
+
+## Earlier v64 results
+
+**The five-second target remains open.** The v64 final run passed 17 of 20 winning replays. Six passed in under five seconds, including one that needed a prior starting state. The median among the 17 successes was 6.581 seconds. One game passed without honoring its requested key.
 
 [Per-prompt results](results-v64.csv) · [Original wishes](../src/lab/wishes-v34.js) · [Run the benchmark](../docs/Development-v60.md#measuring-automatic-routing)
 
